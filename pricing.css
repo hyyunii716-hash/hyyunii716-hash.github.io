@@ -420,9 +420,9 @@
   margin-top: 28px;
 }
 .pricing-coupons {
-  max-width: 2000px;
+  max-width: none;
   margin: 120px auto 0;
-  padding: 0 6.9vw;
+  padding: 0 4vw;
   text-align: center;
 }
 .pricing-coupons__title {
@@ -437,8 +437,8 @@
 .pricing-coupons__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 58px;
-  max-width: 1500px;
+  gap: clamp(32px, 4.6vw, 116px);
+  max-width: 2300px;
   margin: 64px auto 0;
   text-align: left;
 }
@@ -495,8 +495,8 @@
     margin-top: 80px;
   }
   .pricing-coupons__grid {
-    grid-template-columns: 1fr;
-    gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(12px, 3vw, 36px);
     margin-top: 40px;
   }
   .pricing-tab {

@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="pages.css">
   <link rel="stylesheet" href="flow.css">
   <link rel="stylesheet" href="pricing.css">
+  <link rel="stylesheet" href="coupons-inline.css">
   <link rel="stylesheet" href="page-transition.css">
   <script>document.documentElement.classList.add('js');</script>
   <script src="subpage-reveal.js"></script>
@@ -59,15 +60,37 @@
           <button class="pricing-tab" role="tab" type="button" data-plan="monthly">月度方案</button>
         </div>
         <div class="pricing-cards" id="pricing-cards" aria-live="polite"></div>
-        <div class="pricing-buy-wrap"><button class="pricing-buy" id="pricing-buy" type="button">立即購買</button></div>
+        <section class="pricing-coupons" id="coupons" aria-labelledby="pricing-coupons-title">
+          <h2 class="pricing-coupons__title" id="pricing-coupons-title">專屬折價券</h2>
+          <p class="pricing-coupons__sub">點擊折價券即可獲取折扣。新手／資深設計師方案適用 25%，創意總監方案適用 50%</p>
+          <div class="pricing-coupons__grid">
+            <div class="pricing-coupons__item">
+              <div class="coupon-slot cp25 cp-inline" data-pct="25" data-coupon="25">
+                <div class="stage"><div class="slide1"><div class="slide2" data-unit>
+                  <div class="panel q4"><div class="face front"><div class="content"><div class="card" data-art aria-hidden="true"></div><button class="tab" type="button" aria-pressed="false" aria-label="儲存折價券" data-magnet-bound="true"><svg class="ic-down" viewBox="0 0 50 60" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M25 4v36M10 27l15 15 15-15M4 55h42" /></svg><svg class="ic-done" viewBox="0 0 50 60" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 30l12 12L42 16M4 55h42" /></svg></button></div><div class="shade"></div></div>
+                  <div class="panel q3"><div class="face front"><div class="content"><div class="card" data-art aria-hidden="true"></div></div><div class="shade"></div></div><div class="face back" aria-hidden="true"><div class="shade"></div></div>
+                    <div class="panel q2"><div class="face front"><div class="content"><div class="card" data-art aria-hidden="true"></div></div><div class="shade"></div></div><div class="face back" aria-hidden="true"><div class="shade"></div></div>
+                      <div class="panel q1"><div class="face front"><div class="content"><div class="card" data-art aria-hidden="true"></div></div><div class="shade"></div></div><div class="face back" aria-hidden="true"><div class="shade"></div></div></div>
+                    </div>
+                  </div>
+                </div></div></div>
+              </div>
+            </div>
+            </div>
+            <div class="pricing-coupons__item">
+              <div class="coupon-slot cp50 cp-inline" data-pct="50" data-coupon="50">
+                <div class="stage"><div class="unit" data-unit>
+                  <div class="half half-l"><div class="face front"><div class="content" aria-hidden="true"><div class="card" data-art></div></div><div class="shade"></div></div><div class="face back" aria-hidden="true"><div class="back-label"><strong></strong><span></span></div><div class="shade"></div></div></div>
+                  <div class="half half-r"><div class="face"><div class="content"><div class="card" data-art aria-hidden="true"></div><button class="tab" type="button" aria-pressed="false" aria-label="儲存折價券" data-magnet-bound="true"><svg class="ic-down" viewBox="0 0 50 60" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M25 4v36M10 27l15 15 15-15M4 55h42" /></svg><svg class="ic-done" viewBox="0 0 50 60" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 30l12 12L42 16M4 55h42" /></svg></button></div><div class="shade"></div></div></div>
+                </div></div>
+              </div>
+            </div>
+          </div>
+          <p class="pricing-coupons__hint" id="pricing-coupon-hint" role="status" aria-live="polite">點擊折價券，獲取折扣</p>
+          <p class="pricing-coupons__note">若折價金額有任何問題及疑慮，本公司概不負責，可撥打客服專線</p>
+        </section>
       </section>
     </div>
-
-    <dialog class="pricing-success" id="pricing-success" aria-labelledby="pricing-success-title">
-      <h2 id="pricing-success-title">購買成功</h2>
-      <p>感謝您的購買！</p>
-      <button class="pricing-success__close" type="button">確定</button>
-    </dialog>
 
     <!-- 贊助 -->
     <section class="donate" aria-labelledby="donate-title">
@@ -123,6 +146,7 @@
   </footer>
 
   <script src="pricing.js"></script>
+  <script src="coupons-inline.js"></script>
   <script src="wordmark.js"></script>
   <script src="cursor-trail.js"></script>
   <script>
