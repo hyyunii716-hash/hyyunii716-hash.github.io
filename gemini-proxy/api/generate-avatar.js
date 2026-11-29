@@ -1,3 +1,4 @@
+import { STYLE_REF_BASE64 } from "./_style-ref.js";
 // gemini-proxy/api/generate-avatar.js
 // Vercel Serverless Function（Node.js 18+，內建 fetch）
 // POST /api/generate-avatar   body: { imageBase64: string, mimeType?: "image/jpeg" | "image/png" | "image/webp" }
@@ -19,13 +20,14 @@ const ALLOWED_MIME = new Set(["image/jpeg", "image/png", "image/webp"]);
 const MAX_BASE64_CHARS = 4_000_000; // 約 3MB 圖片；Vercel 請求上限約 4.5MB
 
 const PROMPT = [
-  "Use the person in the reference photo as the subject. Preserve their identity, facial features, hairstyle, clothing and real skin texture.",
-  "Create a miniature 3D cartoon version of this same person: a hyper-realistic, cinematic, high-end 3D animated character (like a feature-film character), NOT a toy, doll or figurine.",
-  "The mini character wears the same outfit, has an exaggerated, funny facial expression, an enlarged cartoon head, and naturally extended arms and legs in a lively full-body pose, as if it were alive.",
-  "Realistic hands with correct anatomy and believable proportions for a stylized character.",
-  "Dark, clean, solid background. Cinematic lighting with soft rim light and gentle shadows.",
-  "No text, no captions, no watermark, no logo. Single character, centered, full body visible.",
-].join(" ");
+  "第一张图是输入的人脸照片，第二张图是风格参考图（只参考它的3D画风与质感，不要使用第二张图人物的长相、发型或饰品）。",
+  "请使用输入的人脸照片作为人物面部参考，只生成「一个独立的3D角色人头」（不要身体、肩膀、颈部以下服装或手部），完整浮空置中。",
+  "角色风格参考附图的3D创作者头像风格：平滑细腻的半写实3D数位人脸质感，保留原本的身份特征、五官比例、眼型与唇形，带有柔和自然的脸颊腮红与唇部渐变色彩；",
+  "头发呈现清晰分束、立体有光泽的造型质感（可依参考图或人脸特征自然调整发型与发饰细节）。",
+  // 背景改成纯绿幕，前端才能干净去背（最后画面里不会出现背景）
+  "使用完全平整均匀的纯绿色（#00FF00）绿幕背景（没有渐层、没有地板、背景上没有阴影，角色身上不要出现绿色），柔和均匀的正面棚光与轻微立体阴影，五官清晰正面朝向镜头。",
+  "不要任何文字、边框、扫描框、水印或Logo。",
+].join("");
 
 // 很簡單的每 IP 限流（同一個函式實例內有效，冷啟動會重置；正式上線建議改用 Vercel KV / Upstash）
 const RATE = { windowMs: 60_000, max: Number(process.env.RATE_LIMIT_PER_MIN || 5) };
@@ -101,6 +103,7 @@ export default async function handler(req, res) {
       parts: [
         { text: PROMPT },
         { inline_data: { mime_type: mimeType, data: imageBase64.replace(/\s/g, "") } },
+        { inline_data: { mime_type: "image/jpeg", data: STYLE_REF_BASE64 } },
       ],
     }],
     generationConfig: {
