@@ -7,15 +7,26 @@
   const BOUNCE_BASE_VY = 7.8; // 圖片垂直基礎速度（原本約 2.0）
   const BOUNCE_RANDOM_JITTER = 3.5; // 每次觸發的隨機速度浮動幅度
   const COLLISION_KEYWORDS = ["惡魔低語", "耳機客服"]; // 圖片碰到時會直接消散的目標文字
+  // 撞牆「緩衝黏著」手感（速度全程連續變化，不會瞬間停住）
+  const WALL_APPROACH_PX = 110;  // 離牆多遠開始減速（越大越早開始緩衝）
+  const WALL_MIN_SPEED = 0.14;   // 貼牆時的最低速度比例（越小越「黏」）
+  const WALL_RELEASE_MS = 700;   // 離牆後加速回原速的時間（越大離開越黏）
+  const WALL_SQUASH = 0.12;      // 貼牆時的擠壓程度（0 = 不變形）
   // =======================================================
 
   const fileInput = document.querySelector("[data-file-input]");
   const previewBtn = document.querySelector("[data-result-preview]");
   const previewImg = document.querySelector("[data-remover-img]");
   const backBtn = document.querySelector("[data-remover-back]");
+  const clickHint = document.querySelector("[data-click-hint]");
   const downloadSection = document.querySelector('[data-step="download"]');
   const particleCanvas = document.getElementById("removerParticleCanvas");
   if (!previewBtn || !previewImg || !downloadSection) return;
+
+  // 提示以 absolute 置中於圖片卡片上，卡片若為 static 定位則補上 relative
+  if (getComputedStyle(previewBtn).position === "static") {
+    previewBtn.style.position = "relative";
+  }
 
   const ctx = particleCanvas ? particleCanvas.getContext("2d") : null;
   const PARTICLE_LIFETIME_MS = 3000;
@@ -111,7 +122,7 @@
       const dx = x - cx;
       const dy = y - cy;
       const dist = Math.hypot(dx, dy) || 1;
-      const speed = 10 + Math.random() * 10;
+      const speed = 10 + Math.random() * 2;
       const radius = 0.75 + Math.random() * 1;
 
       pushTinyMonochromeParticle(
@@ -436,32 +447,80 @@
 
     previewBtn.style.transform = `translate3d(${x}px, ${y}px, 0)`;
 
-    const tick = () => {
+    // 速度倍率全程連續：接近牆 → 逐漸減速到最低速 → 反彈後再平順加速
+    const hitAt = { x: -1e9, y: -1e9 };
+    const smooth = (t) => t * t * (3 - 2 * t);
+    const easeInOutSine = (t) => 0.5 - 0.5 * Math.cos(Math.PI * t);
+    const clamp01 = (t) => Math.max(0, Math.min(1, t));
+
+    // distToWall：朝目前行進方向，距離牆還有多遠
+    const axisFactor = (axis, now, distToWall) => {
+      const approach = WALL_MIN_SPEED + (1 - WALL_MIN_SPEED) * smooth(clamp01(distToWall / WALL_APPROACH_PX));
+      const rt = clamp01((now - hitAt[axis]) / WALL_RELEASE_MS);
+      const release = WALL_MIN_SPEED + (1 - WALL_MIN_SPEED) * easeInOutSine(rt);
+      return Math.min(approach, release);
+    };
+
+    let lastT = performance.now();
+
+    const tick = (now = performance.now()) => {
+      // 以時間為基準（60fps = 1），高更新率螢幕速度一致
+      const dt = Math.min((now - lastT) / 16.667, 3);
+      lastT = now;
+
       const w = previewBtn.offsetWidth || currentW;
       const h = previewBtn.offsetHeight || currentH;
       const limitX = Math.max(0, window.innerWidth - w);
       const limitY = Math.max(0, window.innerHeight - h);
 
-      x += vx;
-      y += vy;
+      const distX = vx > 0 ? limitX - x : x;
+      const distY = vy > 0 ? limitY - y : y;
+      const fx = axisFactor("x", now, distX);
+      const fy = axisFactor("y", now, distY);
+
+      x += vx * fx * dt;
+      y += vy * fy * dt;
 
       if (x <= 0) {
         x = 0;
-        vx = Math.abs(vx);
+        if (vx < 0) { vx = -vx; hitAt.x = now; }
       } else if (x >= limitX) {
         x = limitX;
-        vx = -Math.abs(vx);
+        if (vx > 0) { vx = -vx; hitAt.x = now; }
       }
 
       if (y <= 0) {
         y = 0;
-        vy = Math.abs(vy);
+        if (vy < 0) { vy = -vy; hitAt.y = now; }
       } else if (y >= limitY) {
         y = limitY;
-        vy = -Math.abs(vy);
+        if (vy > 0) { vy = -vy; hitAt.y = now; }
       }
 
-      previewBtn.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      // 擠壓量跟著「減速程度」連動：接近牆、貼牆、離牆全程連續，不會突然消失
+      let transform = `translate3d(${x}px, ${y}px, 0)`;
+      if (WALL_SQUASH > 0) {
+        const cushionX = (1 - fx) / (1 - WALL_MIN_SPEED);
+        const cushionY = (1 - fy) / (1 - WALL_MIN_SPEED);
+        const alongX = cushionX >= cushionY;
+        const c = alongX ? cushionX : cushionY;
+        if (c > 0.001) {
+          // 離牆加速中：壓在剛撞的那面牆；接近中：壓在前方那面牆
+          const relX = now - hitAt.x < WALL_RELEASE_MS;
+          const relY = now - hitAt.y < WALL_RELEASE_MS;
+          const rightWall = relX ? vx < 0 : vx > 0;
+          const bottomWall = relY ? vy < 0 : vy > 0;
+          const s = WALL_SQUASH * c;
+          const sx = alongX ? 1 - s : 1 + s * 0.4;
+          const sy = alongX ? 1 + s * 0.4 : 1 - s;
+          previewBtn.style.transformOrigin = alongX
+            ? (rightWall ? "100% 50%" : "0% 50%")
+            : (bottomWall ? "50% 100%" : "50% 0%");
+          transform += ` scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
+        }
+      }
+
+      previewBtn.style.transform = transform;
       checkImageCollisions(x, y, x + w, y + h);
       bounceRafId = requestAnimationFrame(tick);
     };
@@ -498,6 +557,7 @@
     e.preventDefault();
     if (chaosStarted) return;
     chaosStarted = true;
+    if (clickHint) clickHint.classList.add("is-hidden");
 
     triggerBackgroundDissolve();
     document.body.classList.add("is-remover-chaotic");
