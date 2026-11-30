@@ -2,7 +2,7 @@
 // 用法：import { canvasToBase64, generateMiniAvatarFromFace, runMiniAvatarFlow } from './mini-avatar.js';
 
 // ⚠️ 替換成你部署好的 Vercel 網址
-export const MINI_AVATAR_ENDPOINT = "https://YOUR-PROJECT.vercel.app/api/generate-avatar";
+export const MINI_AVATAR_ENDPOINT = "https://abandon-gemini-proxy.vercel.app/api/generate-avatar";
 
 // ⚠️ 失敗時的備用圖片（放在 repo 裡，例如 assets/mini-fallback.png）；設成 null 就直接走諷刺揭曉、不顯示圖片
 export const FALLBACK_IMAGE_URL = null; // 失敗時改用網頁內建的 3D 頭像，不需要備用圖
