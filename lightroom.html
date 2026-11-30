@@ -69,6 +69,10 @@ button:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
 .thumbs canvas{width:44px;height:44px;border-radius:10px;border:1px solid var(--color-stroke);background:#1d1d1d}
 .collapse{position:absolute;top:14px;right:14px;min-height:32px;padding:2px 14px;font-size:12px}
 #cap.min .body{display:none}
+/* 左側面板精簡：只留掃描人物的鏡頭畫面（其他功能都還在背後運作） */
+#cap{padding:10px}
+#cap>h1,#cap>.sub,#cap>.collapse,#cap .bar,#cap .stagetip,#cap .checks,#cap .thumbs,#cap .status,#cap .row{display:none!important}
+#cap .view{margin:0}
 #lights{top:16px;right:16px;width:300px}
 .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .opts button{border-radius:16px;min-height:58px;padding:6px 4px}
@@ -1339,7 +1343,7 @@ const show=(()=>{
 
   /* ---- 分數：老虎機滾高分 → 停在 999 吊胃口 → 急停 000 ---- */
   const verdict=$('verdict'),reels=$('reels'),vMsg=$('vMsg'),booTxt=$('booTxt');
-  const HIGH=[780,888,999,912,968,997,860,950,925],MSGS=['系統判定：建議轉行。不過燈光選得不錯。','評審團一致決定：下一位。','AI 已經很努力了。','恭喜獲得 Abandon 認證：放棄吧。'];
+  const HIGH=[780,888,999,912,968,997,860,950,925],MSGS=['系統判定：建議轉行。不過燈光選得不錯。','評審團一致決定：下一位。','恭喜獲得 Abandon 認證：放棄吧。'];
   const setReels=n=>{const s=String(n).padStart(3,'0');[...reels.children].forEach((el,i)=>el.textContent=s[i])};
   function rollScore(tk){
     verdict.hidden=false;reels.className='reels';vMsg.textContent='分數計算中…';setReels(780);
