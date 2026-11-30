@@ -137,6 +137,8 @@ button:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
 @keyframes askIn{from{opacity:0;transform:translate(-50%,-46%) scale(.96)}to{opacity:1;transform:translate(-50%,-50%)}}
 #ask .vk{font:600 11px/1.4 var(--font-en);letter-spacing:.18em;color:var(--color-text-muted);margin:0 0 10px}
 #ask h2{font-size:20px;line-height:1.5;margin:0 0 6px;font-weight:700}
+#ask h2 .nw{white-space:nowrap}   /* 每一行不再自己斷開（「你：」不會單獨一行） */
+@media(max-width:420px){#ask h2{font-size:17px}}
 #ask .row{justify-content:center;margin-top:20px}
 #ask .msg{font-size:15px;line-height:1.75;margin:4px 0 0;color:#e6e6e6}
 #ask .msg b{color:#fff}
@@ -222,7 +224,7 @@ button:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
 <section class="panel" id="ask" role="dialog" aria-label="後續互動" aria-live="polite" hidden>
   <p class="vk">BEFORE YOU LEAVE</p>
   <div id="askQ">
-    <h2>在轉身離開 Lightroom 之前，想問問你：<br>這樣就要放棄設計了嗎？</h2>
+    <h2><span class="nw">在轉身離開 Lightroom 之前，</span><br><span class="nw">想問問你：這樣就要放棄設計了嗎？</span></h2>
     <div class="row">
       <button id="askGo" class="main" type="button">我不放棄，繼續走下去</button>
       <button id="askQuit" type="button">我不行了</button>
