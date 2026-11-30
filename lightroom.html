@@ -1220,7 +1220,8 @@ async function doBuild(gender){
 }
 let lastLook=null,lastAi=null,aiChoice=null;
 // AI 同意視窗：同一次瀏覽只問一次；後端網址還沒設定時直接略過
-const AI_READY=!/YOUR-PROJECT/.test(MINI_AVATAR_ENDPOINT);
+const AI_ENABLED=false;   // AI 迷你分身先關掉（公開網站上不會用到 Gemini 點數）；要打開改成 true
+const AI_READY=AI_ENABLED&&!/YOUR-PROJECT/.test(MINI_AVATAR_ENDPOINT);
 function askAiConsent(){
   if(!AI_READY)return Promise.resolve(false);
   if(aiChoice!==null)return Promise.resolve(aiChoice);
