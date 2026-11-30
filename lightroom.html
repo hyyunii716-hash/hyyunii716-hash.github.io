@@ -77,8 +77,6 @@ button:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
 .back{position:fixed;left:16px;bottom:16px;z-index:5;min-height:44px;padding:8px 20px;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--color-stroke);border-radius:27px;background:rgb(12 12 12 / .9);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);color:var(--color-text);font-size:14px;text-decoration:none;box-shadow:0 0 5px rgba(255,255,255,.2);transition:border-color .25s,box-shadow .25s,transform .25s var(--ease)}
 .back:is(:hover,:focus-visible){border-color:var(--color-text-muted);box-shadow:0 0 10px rgb(255 255 255 / .3);outline:none}
 .back:active{transform:scale(.98)}
-#cap{display:none!important}                 /* 左側控制面板不需要了：隱藏（程式仍在背後運作） */
-.dock{position:fixed;right:16px;bottom:16px;z-index:5;display:flex;gap:8px}
 /* ===== 星光大道 → 噓聲 → 000 ===== */
 #stageFlash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:20}
 #booTxt{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%) scale(.8);z-index:15;pointer-events:none;font:900 clamp(56px,12vw,150px)/1 var(--font-zh);letter-spacing:.08em;color:#fff;opacity:0;text-shadow:0 0 30px rgba(0,0,0,.9),0 0 2px #000;white-space:nowrap;transition:opacity .25s,transform .9s var(--ease)}
@@ -119,9 +117,6 @@ button:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
 #gloom.on i:nth-child(2){animation-delay:.12s}#gloom.on i:nth-child(3){animation-delay:.24s}
 @keyframes gloomDrop{from{clip-path:inset(0 0 100% 0);transform:translateY(-14px)}to{clip-path:inset(0 0 0 0);transform:none}}
 @media(prefers-reduced-motion:reduce){#gloom.on i{animation:none}}
-#aiConsent{top:50%;left:50%;transform:translate(-50%,-50%);z-index:13;width:min(420px,calc(100vw - 32px));text-align:center;padding:26px 22px 22px}
-#aiConsent .vk{font:600 11px/1.4 var(--font-en);letter-spacing:.18em;color:var(--color-text-muted);margin:0 0 6px}
-#aiConsent h2{font-size:20px;line-height:1.35;margin:0 0 10px}#aiConsent .vm{font-size:14px;line-height:1.6;color:var(--color-text-muted);margin:0}#aiConsent .row{justify-content:center}
 #verdict{top:50%;left:50%;transform:translate(-50%,-50%);z-index:12;width:min(400px,calc(100vw - 32px));text-align:center;padding:26px 22px 22px}
 #verdict .vk{font:600 11px/1.4 var(--font-en);letter-spacing:.18em;color:var(--color-text-muted);margin:0 0 6px}
 #verdict h2{font-size:20px;line-height:1.35;margin:0 0 18px}
@@ -137,6 +132,25 @@ button:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
 #verdict .vu{font-size:12px;color:var(--color-text-muted);margin:10px 0 0;font-family:var(--font-en)}
 #verdict .vm{min-height:3em;margin:14px 0 0;font-size:14px;line-height:1.5}
 #verdict .row{justify-content:center}
+#ask{top:50%;left:50%;transform:translate(-50%,-50%);z-index:13;width:min(420px,calc(100vw - 32px));text-align:center;padding:30px 24px 24px}
+#ask:not([hidden]){animation:askIn .45s var(--ease) both}
+@keyframes askIn{from{opacity:0;transform:translate(-50%,-46%) scale(.96)}to{opacity:1;transform:translate(-50%,-50%)}}
+#ask .vk{font:600 11px/1.4 var(--font-en);letter-spacing:.18em;color:var(--color-text-muted);margin:0 0 10px}
+#ask h2{font-size:20px;line-height:1.5;margin:0 0 6px;font-weight:700}
+#ask .row{justify-content:center;margin-top:20px}
+#ask .msg{font-size:15px;line-height:1.75;margin:4px 0 0;color:#e6e6e6}
+#ask .msg b{color:#fff}
+#lightsOff{position:fixed;inset:0;z-index:12;background:#000;opacity:0;pointer-events:none;transition:opacity 1.6s ease}   /* 放棄：燈熄了 */
+#lightsOff.on{opacity:.82}
+#ending{position:fixed;inset:0;z-index:50;background:#000;color:#fff;display:grid;place-items:center;text-align:center;opacity:0;transition:opacity 1.4s ease;padding:24px}
+#ending.on{opacity:1}
+#ending[hidden]{display:none}
+#ending h2{font-size:clamp(28px,5vw,48px);letter-spacing:.12em;margin:0 0 18px;font-weight:800}
+#ending p{font-size:clamp(15px,2.2vw,20px);line-height:1.8;margin:0;color:#d8d8d8}
+#ending small{display:block;margin-top:28px;font-size:12px;color:#777}
+#ask .main{background:var(--color-primary-bright);border-color:var(--color-primary-bright);box-shadow:0 0 30px rgb(53 3 206 / .55);font-weight:700}
+#verdict.out{animation:vOut .3s ease both}
+@keyframes vOut{to{opacity:0;transform:translate(-50%,-50%) scale(.96)}}
 @media(prefers-reduced-motion:reduce){.reels.rolling span,.reels.slam,#booTxt.on span{animation:none}}
 @media(max-width:820px){
   #lights{top:auto;bottom:0;right:0;left:0;width:auto;border-radius:var(--radius-card) var(--radius-card) 0 0}
@@ -150,12 +164,11 @@ button:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
 <body>
 <div id="room"></div>
 <a class="back" href="apps.html" aria-label="返回網頁程式">← 返回</a>
-<div class="dock"><button id="againBtn" type="button" disabled>重新掃描</button><button id="sfxBtn" type="button" aria-pressed="true">🔊 音效開</button></div>
 
 <section class="panel" id="cap">
   <button class="collapse" id="capMin" type="button">收合</button>
   <h1><span class="en">Lightroom</span> 頭像</h1>
-  <p class="sub">看著鏡頭，依序拍下正面、左側、右側（臉＋上半身）</p>
+  <p class="sub">依序轉動頭部：正面、左側、右側、抬頭、低頭，完整掃描整顆頭</p>
   <div class="body">
     <div class="view">
       <canvas id="preview"></canvas>
@@ -169,17 +182,12 @@ button:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
     <div class="thumbs"><canvas id="faceThumb" width="96" height="96"></canvas>五官</div>
     <div class="status"><span class="dot busy" id="dot"></span><span id="statusText">正在載入偵測模型（第一次約需 10～20 秒）</span></div>
     <div class="row">
+      <button id="againBtn" type="button" disabled>重新生成</button>
       <button id="camBtn" type="button" disabled>暫停鏡頭</button>
       <button id="skipBtn" type="button" disabled>跳過此角度</button>
       <button id="finishBtn" type="button" disabled>用現有角度生成</button>
       <button id="scoreBtn" type="button" disabled>看分數</button>
-    </div>
-    <div class="row">
-      <button id="styleBtn" type="button" disabled>髮型</button>
-      <button id="bangsBtn" type="button" disabled>瀏海</button>
-      <button id="glassBtn" type="button" disabled>眼鏡</button>
-      <button id="hatBtn" type="button" disabled>帽子</button>
-      <button id="aiBtn" type="button" disabled hidden>看 AI 分身</button>
+      <button id="sfxBtn" type="button" aria-pressed="true">🔊 音效開</button>
     </div>
   </div>
 </section>
@@ -200,12 +208,6 @@ button:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
 <div id="cue" hidden><div class="cn" id="cueN"></div><div class="ct" aria-live="assertive"><span class="ca" id="cueA" aria-hidden="true"></span><span id="cueT"></span><span class="ca" id="cueA2" aria-hidden="true"></span></div><div class="cs" id="cueS"></div><div class="cb" aria-hidden="true"><i id="cueBar"></i></div></div>
 <div id="gloom" aria-hidden="true"><i></i><i></i><i></i></div>
 <div id="booTxt" aria-hidden="true"><span>噓</span><span>～</span><span>～</span><span>～</span></div>
-<section class="panel" id="aiConsent" role="dialog" aria-label="AI 迷你分身" hidden>
-  <p class="vk">ABANDON AI MINI ME</p>
-  <h2>要用 AI 把你做成迷你分身嗎？</h2>
-  <p class="vm">會把剛剛拍到的正面照片傳給 Google Gemini 生成圖片，生成完就結束，不會另外保存。<br>不同意的話，改用網頁內建的 3D 頭像。</p>
-  <div class="row"><button id="aiYes" type="button">好，生成 AI 分身</button><button id="aiNo" type="button">不用，用 3D 頭像</button></div>
-</section>
 <section class="panel" id="verdict" role="dialog" aria-label="設計師適性分數" aria-live="polite" hidden>
   <p class="vk">ABANDON DESIGNER FIT TEST</p>
   <h2>你有多適合成為設計師？</h2>
@@ -217,11 +219,43 @@ button:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
     <button id="vAgain" type="button">重新掃描</button>
   </div>
 </section>
+<section class="panel" id="ask" role="dialog" aria-label="後續互動" aria-live="polite" hidden>
+  <p class="vk">BEFORE YOU LEAVE</p>
+  <div id="askQ">
+    <h2>在轉身離開 Lightroom 之前，想問問你：<br>這樣就要放棄設計了嗎？</h2>
+    <div class="row">
+      <button id="askGo" class="main" type="button">我不放棄，繼續走下去</button>
+      <button id="askQuit" type="button">我不行了</button>
+    </div>
+  </div>
+  <div id="askA" hidden>
+    <p class="msg">謝謝你沒有放手。<br>這份堅持照亮了出口，<br>你走出了屬於自己的答案。</p>
+    <div class="row"><button id="askNext" class="main" type="button">繼續</button></div>
+  </div>
+  <div id="askB" hidden>
+    <p class="msg">你將免費獲得 <b>Abandon 終生會員</b>。<br>這份榮耀無法取消、無法退訂，也無法逃離。</p>
+    <div class="row"><button id="askEnd" type="button">關閉</button></div>
+  </div>
+  <div id="askC" hidden>
+    <p class="msg">燈熄了，噓聲散了。<br>原來真正困住你的，是捨不得放手的執念。</p>
+    <div class="row"><button id="askLogout" type="button">深呼吸，登出</button></div>
+  </div>
+</section>
+<div id="lightsOff" aria-hidden="true"></div>
+<div id="ending" role="dialog" aria-label="結局" hidden><div><h2>【惡夢解除】</h2><p>歡迎回到現實，這次沒有評分，<br>你自由了。</p><small id="endNote"></small></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script type="module">
 import {FilesetResolver,FaceLandmarker,ImageSegmenter} from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
-import {canvasToBase64,generateMiniAvatarFromFace,MINI_AVATAR_ENDPOINT} from "./mini-avatar.js?v=2";   // AI 迷你分身（後端在 Vercel）
+
+/* ================= 臉的外觀：調整參數都在這裡 ================= */
+const LOOK={
+  gray:.85,         // 黑白程度：0＝原本彩色，1＝全黑白（.85＝只留一點點膚色）
+  haze:.12,         // 磨砂霧感：顏色往淺灰靠一點，對比變柔（0＝照片原樣，.3 很霧）
+  matte:.85,        // 表面霧面程度：越大越不反光、越像磨砂雕塑（0.4 有光澤 ～ 1 完全霧面）
+  opacity:.85,      // 臉的不透明度：1＝實心，背後的燈架不會穿過五官（.8＝原本微透明）
+  shadow:false,     // 臉投在背景牆上的深色影子（false＝不要，true＝要）
+};
 
 const $=id=>document.getElementById(id);
 const hex=(r,g,b)=>'#'+[r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
@@ -317,8 +351,10 @@ const hairShellM=new THREE.MeshStandardMaterial({map:hairTex,alphaTest:.5,roughn
 const hairDepthM=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:hairTex,alphaTest:.5});
 const snapCan=document.createElement('canvas');snapCan.width=snapCan.height=4;
 const snapTex=new THREE.CanvasTexture(snapCan);snapTex.encoding=THREE.sRGBEncoding;
-const faceM=new THREE.MeshStandardMaterial({map:snapTex,roughness:.6,side:THREE.DoubleSide,alphaTest:.5});
+const faceM=new THREE.MeshStandardMaterial({map:snapTex,roughness:LOOK.matte,metalness:0,side:THREE.DoubleSide,alphaTest:.5});
 const faceDepthM=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:snapTex,alphaTest:.5});
+for(const m of[skinM,hairM,skinBakedM,hairShellM]){m.transparent=true;m.opacity=.8}
+faceM.transparent=LOOK.opacity<1;faceM.opacity=LOOK.opacity;   // 臉：預設實心，燈架不會穿過五官
 const float=new THREE.Group();float.position.y=HEAD_Y;float.scale.setScalar(HEAD_SCALE);scene.add(float);
 let head=null;
 // 頭殼：頭髮的地方整塊「長」出來（沿球面法線外推，邊緣是平滑斜坡），頭髮因此是有厚度、連在頭殼上的立體形狀，不是懸空的薄殼
@@ -425,337 +461,11 @@ function buildHead(p){
   head=new THREE.Group();float.add(head);
   const add=(g,m,x=0,y=0,z=0)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;head.add(o);return o};
   const sh=p.shape||DEF_SHAPE;
-  if(p.onlyFace){const m=add(p.face,faceM);m.customDepthMaterial=faceDepthM;return}   // 只有一張 1:1 的立體臉，沒有頭殼
+  if(p.onlyFace){const m=add(p.face,faceM);m.customDepthMaterial=faceDepthM;m.castShadow=LOOK.shadow;return}   // 背景牆上那塊深色形狀就是臉的影子   // 只有一張 1:1 的立體臉，沒有頭殼
   add(skullGeometry(sh,p.faceDepth,p.mask),p.baked?skinBakedM:skinM);
   if(!p.faceDepth)for(const s of[-1,1])add(new THREE.SphereGeometry(.07,16,12),hairM,s*.26,.08,shapeZ(sh,s*.26,.08)-.02);
 }
 buildHead({});
-
-/* ================= 風格化虛擬人像（不使用真人照片） =================
-   掃描只用來「量」特徵：膚色、髮色、髮長／瀏海／蓬度、臉型、五官比例、眼珠顏色、有沒有戴眼鏡／帽子、（可用時）性別外觀 → 選髮型，
-   再捏出一顆韓系 3D 虛擬人像（V 臉、杏仁眼與雙眼皮、細鼻樑、漸層唇、修容與打亮），全部在瀏覽器裡算，不用付費服務。 */
-const G2=(x,y,cx,cy,sx,sy)=>Math.exp(-(((x-cx)/sx)**2+((y-cy)/sy)**2)/2);
-const rgbCss=(c,a=1)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
-const mixC=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
-const lum=c=>c[0]*.299+c[1]*.587+c[2]*.114;
-const avHairM=new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.38,metalness:.04,side:THREE.DoubleSide}),avHair2M=avHairM.clone();
-const avSkinM=new THREE.MeshStandardMaterial({roughness:.55});
-const avEyeM=new THREE.MeshStandardMaterial({roughness:.06});
-const avLashM=new THREE.MeshStandardMaterial({color:'#120d0e',roughness:.6});
-const avHatM=new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.9});
-const avFrameM=new THREE.MeshStandardMaterial({color:'#c9ccd2',metalness:.85,roughness:.25});
-const avLensM=new THREE.MeshStandardMaterial({color:'#dfe8ff',transparent:true,opacity:.12,roughness:.05,depthWrite:false,side:THREE.DoubleSide});
-function canvasTex(c,wrap){const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;if(wrap)t.wrapS=THREE.RepeatWrapping;return t}
-function hairTexture(rgb,ring=true){
-  const c=document.createElement('canvas');c.width=512;c.height=512;const x=c.getContext('2d');
-  const[r,g,b]=rgb,sh=(k,a)=>`rgba(${Math.min(255,r*k)|0},${Math.min(255,g*k)|0},${Math.min(255,b*k)|0},${a})`;
-  x.fillStyle=sh(1,1);x.fillRect(0,0,512,512);
-  for(let i=0;i<512;i+=2){const k=.72+.28*(.5+.5*Math.sin(i*.21)*Math.sin(i*.053+1.3))+.12*(Math.random()-.5);
-    x.strokeStyle=sh(k,.55);x.lineWidth=2;x.beginPath();x.moveTo(i,0);x.lineTo(i+(Math.random()-.5)*6,512);x.stroke()}
-  const gr=x.createLinearGradient(0,0,0,512);
-  if(ring){gr.addColorStop(0,'rgba(0,0,0,.18)');gr.addColorStop(.2,'rgba(255,255,255,0)');gr.addColorStop(.3,'rgba(255,255,255,.3)');gr.addColorStop(.38,'rgba(255,255,255,0)')}
-  else gr.addColorStop(0,'rgba(0,0,0,.1)');
-  gr.addColorStop(1,'rgba(0,0,0,.12)');x.fillStyle=gr;x.fillRect(0,0,512,512);
-  return canvasTex(c,true);
-}
-function knitTexture(rgb){
-  const c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d');
-  x.fillStyle=rgbCss(rgb);x.fillRect(0,0,512,256);
-  for(let i=0;i<512;i+=8){const g=x.createLinearGradient(i,0,i+8,0);g.addColorStop(0,'rgba(0,0,0,.18)');g.addColorStop(.5,'rgba(255,255,255,.12)');g.addColorStop(1,'rgba(0,0,0,.18)');x.fillStyle=g;x.fillRect(i,0,8,256)}
-  return canvasTex(c,true);
-}
-function capTexture(rgb){
-  const c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d');
-  x.fillStyle=rgbCss(rgb);x.fillRect(0,0,512,256);
-  const dark=mixC(rgb,[0,0,0],.35);for(let i=0;i<6;i++){const px=i*512/6;x.strokeStyle=rgbCss(dark,.7);x.lineWidth=3;x.beginPath();x.moveTo(px,0);x.lineTo(px,256);x.stroke();
-    x.strokeStyle=rgbCss(mixC(rgb,[255,255,255],.2),.4);x.lineWidth=1;x.setLineDash([4,4]);x.beginPath();x.moveTo(px+6,0);x.lineTo(px+6,256);x.stroke();x.setLineDash([])}
-  return canvasTex(c,true);
-}
-function eyeTexture(iris){
-  const c=document.createElement('canvas');c.width=1024;c.height=512;const x=c.getContext('2d');
-  x.fillStyle='#f4f1f0';x.fillRect(0,0,1024,512);
-  const cx=256,cy=256,R=104;
-  const g=x.createRadialGradient(cx,cy,R*.2,cx,cy,R);
-  g.addColorStop(0,rgbCss(mixC(iris,[255,230,200],.3)));g.addColorStop(.55,rgbCss(iris));g.addColorStop(.92,rgbCss(mixC(iris,[0,0,0],.45)));g.addColorStop(1,'rgba(20,14,12,1)');
-  x.fillStyle=g;x.beginPath();x.arc(cx,cy,R,0,Math.PI*2);x.fill();
-  for(let i=0;i<90;i++){const a=i/90*Math.PI*2,r0=R*.45,r1=R*(.8+.15*Math.random());x.strokeStyle=rgbCss(mixC(iris,i%2?[255,240,220]:[0,0,0],.25),.5);x.lineWidth=1.5;x.beginPath();x.moveTo(cx+Math.cos(a)*r0,cy+Math.sin(a)*r0);x.lineTo(cx+Math.cos(a)*r1,cy+Math.sin(a)*r1);x.stroke()}   // 虹膜紋理
-  x.fillStyle='#0a0808';x.beginPath();x.arc(cx,cy,R*.4,0,Math.PI*2);x.fill();
-  x.fillStyle='rgba(255,255,255,.95)';x.beginPath();x.ellipse(cx-R*.32,cy-R*.36,R*.15,R*.13,0,0,Math.PI*2);x.fill();
-  x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.arc(cx+R*.34,cy+R*.3,R*.06,0,Math.PI*2);x.fill();
-  return canvasTex(c);
-}
-/* 髮型：long 長直髮（中分）、bob 鮑伯頭、crop 男生短髮（有／無瀏海）、medium 男生中長髮 */
-const HAIR_STYLES=['long','ponytail','bob','crop','medium'];
-const HAIR_NAMES={long:'長直髮',ponytail:'馬尾',bob:'鮑伯頭',crop:'男生短髮',medium:'男生中長髮'};
-function buildStylized(p){
-  if(head){float.remove(head);head.traverse(o=>{if(o.geometry)o.geometry.dispose()})}
-  head=new THREE.Group();float.add(head);
-  const add=(g,m)=>{const o=new THREE.Mesh(g,m);o.castShadow=true;o.receiveShadow=true;head.add(o);return o};
-  const male=p.style==='crop'||p.style==='medium';
-  const RY0=.88*p.elong,sh={W:.76,YT:RY0,YB:RY0,RZf:.8,RZb:.8,jawG:1,jawY:-.5};   // 頭＝單純的橢圓球，只依臉的長短決定拉長多少
-  const EX=.23*p.esp,EY=-.02,RX=.112*p.es,RY=.066*p.es,TILT=male?.04:.1;
-  const eyeE=(x,y)=>{const dx=(Math.abs(x)-EX)/RX,yy=y-EY-TILT*(Math.abs(x)-EX);return dx*dx+(yy/(yy>0?RY:RY*.62))**2};
-  const m2=(x,y,cx,cy,sx,sy)=>G2(x,y,-cx,cy,sx,sy)+G2(x,y,cx,cy,sx,sy);
-  const feat=()=>0;                                                               // 不做任何臉部起伏
-  // 1) 頭
-  const g=new THREE.SphereGeometry(1,220,150),P=g.attributes.position,uv=g.attributes.uv;
-  for(let i=0;i<P.count;i++){
-    const dx=P.getX(i),dy=P.getY(i),dz=P.getZ(i);let[x,y,z]=headPt(sh,dx,dy,dz);
-    P.setXYZ(i,x,y,z);uv.setXY(i,(x+1.3)/2.6,(y+1.3)/2.6);
-  }
-  g.computeVertexNormals();
-  // 皮膚貼圖（1 單位 = 394px）
-  const TS=2048,T=document.createElement('canvas');T.width=T.height=TS;const c=T.getContext('2d');   // 高解析度，五官邊緣才清楚
-  const X=x=>(x+1.3)/2.6*TS,Y=y=>(1-(y+1.3)/2.6)*TS,S=v=>v/2.6*TS;
-  const soft=(x,y,r,col,a,sx=1,sy=1)=>{c.save();c.translate(X(x),Y(y));c.scale(sx,sy);const gr=c.createRadialGradient(0,0,0,0,0,S(r));gr.addColorStop(0,rgbCss(col,a));gr.addColorStop(1,rgbCss(col,0));c.fillStyle=gr;c.fillRect(-S(r),-S(r),S(r)*2,S(r)*2);c.restore()};
-  c.fillStyle=rgbCss(mixC(p.skin,[0,0,0],.06));c.fillRect(0,0,TS,TS);
-  soft(0,-.05,.62,mixC(p.skin,[255,255,255],.12),1,1,1.25);                          // 臉中央較亮
-  const shade=mixC(p.skin,[120,70,60],.35),hi=[255,250,245];
-  for(const s of[-1,1]){soft(s*.36,-.32,.16,shade,.22,1,.6);soft(s*.3,-.06,.1,hi,.14,1.4,.7)}   // 修容、鼻側陰影、顴骨打亮
-  soft(0,.36,.16,hi,.16,1.6,1);soft(0,-.08,.03,hi,.1,.45,3);soft(0,-.62,.05,hi,.14);soft(0,-.52,.06,shade,.15,1.6,.6);   // 額頭、鼻樑、下巴打亮、下唇下方陰影
-  for(const s of[-1,1])soft(s*.27,-.17,.15,[245,140,150],.28,1.2,.8);soft(0,-.14,.07,[245,150,150],.12,1.8,.6);   // 腮紅（橫跨鼻樑）
-  for(const s of[-1,1]){c.fillStyle=rgbCss(mixC(p.skin,[110,50,50],.5),.45);c.beginPath();c.ellipse(X(s*.032),Y(-.245),S(.012),S(.006),s*.35,0,7);c.fill()}   // 鼻孔
-  { // 漸層唇
-    const lip=p.lip,inner=mixC(lip,[150,30,50],.35),Xl=x=>X(x*1.15);
-    const path=()=>{c.beginPath();c.moveTo(Xl(-.1),Y(-.41));c.quadraticCurveTo(Xl(-.05),Y(-.37-.01*p.ls),Xl(-.017),Y(-.372-.01*p.ls));c.quadraticCurveTo(Xl(0),Y(-.38),Xl(.017),Y(-.372-.01*p.ls));
-      c.quadraticCurveTo(Xl(.05),Y(-.37-.01*p.ls),Xl(.1),Y(-.41));c.quadraticCurveTo(Xl(0),Y(-.485-.02*p.ls),Xl(-.1),Y(-.41));c.closePath()};
-    c.save();path();c.clip();c.fillStyle=rgbCss(lip);c.fillRect(0,0,TS,TS);
-    const lg=c.createRadialGradient(X(0),Y(-.41),0,X(0),Y(-.41),S(.1));lg.addColorStop(0,rgbCss(inner,.85));lg.addColorStop(1,rgbCss(inner,0));c.fillStyle=lg;c.fillRect(0,0,TS,TS);c.restore();
-    c.strokeStyle=rgbCss(mixC(lip,[80,20,30],.4),.6);c.lineWidth=4;c.beginPath();c.moveTo(Xl(-.1),Y(-.41));c.quadraticCurveTo(Xl(0),Y(-.418),Xl(.1),Y(-.41));c.stroke();
-    soft(0,-.445,.035,hi,.45,1.8,.55);soft(0,-.36,.02,hi,.2,1.5,.5);                    // 唇部光澤、唇峰打亮
-  }
-  const brow=p.brow;
-  for(const s of[-1,1]){
-    for(let k=0;k<140;k++){const t=k/139,x=s*(EX-.12+t*.25),y=.125+(male?.012:.025)*Math.sin(t*Math.PI*.9)-.012*t+(Math.random()-.5)*.012;   // 眉毛：一根根細毛，眉頭淡、眉峰濃
-      const a=(t<.25?.3+t*1.6:.75)*(male?1:.85);c.strokeStyle=rgbCss(brow,a);c.lineWidth=male?3.4:2.4;c.beginPath();c.moveTo(X(x),Y(y-.012));c.lineTo(X(x+s*.018),Y(y+.012));c.stroke()}
-    // 眼睛：直接畫在臉上（乾淨、不會有幾何破面）——眼白、虹膜、瞳孔、眼神光、上眼皮陰影、眼線、睫毛、雙眼皮、下眼線
-    const lidY=(x,up)=>{const ax=Math.abs(x),t=Math.min(1,Math.max(-1,(ax-EX)/RX)),a=Math.acos(t);return EY+TILT*(ax-EX)+(up?1:-.62)*Math.sin(a)*RY};
-    const xs=[];for(let k=0;k<=40;k++){const t=k/40;xs.push(s*(EX-RX+2*RX*t))}            // 內眼角 → 外眼角
-    const eyePath=()=>{c.beginPath();xs.forEach((x,k)=>k?c.lineTo(X(x),Y(lidY(x,true))):c.moveTo(X(x),Y(lidY(x,true))));for(let k=40;k>=0;k--)c.lineTo(X(xs[k]),Y(lidY(xs[k],false)));c.closePath()};
-    soft(s*EX,EY+.05,.12,mixC(p.skin,[170,100,90],.5),.28,1.2,.6);                       // 眼影
-    c.save();eyePath();c.clip();
-    c.fillStyle='#f6f2f0';c.fillRect(0,0,TS,TS);
-    const ix=X(s*EX+s*RX*.04),iy=Y(EY-RY*.08),IR=S(RY*1.08);
-    const ig=c.createRadialGradient(ix,iy,IR*.2,ix,iy,IR);
-    ig.addColorStop(0,rgbCss(mixC(p.iris,[255,230,200],.3)));ig.addColorStop(.55,rgbCss(p.iris));ig.addColorStop(.9,rgbCss(mixC(p.iris,[0,0,0],.45)));ig.addColorStop(1,'rgb(22,15,13)');
-    c.fillStyle=ig;c.beginPath();c.arc(ix,iy,IR,0,Math.PI*2);c.fill();
-    for(let k=0;k<70;k++){const a=k/70*Math.PI*2;c.strokeStyle=rgbCss(mixC(p.iris,k%2?[255,240,220]:[0,0,0],.25),.45);c.lineWidth=2;c.beginPath();c.moveTo(ix+Math.cos(a)*IR*.45,iy+Math.sin(a)*IR*.45);c.lineTo(ix+Math.cos(a)*IR*.85,iy+Math.sin(a)*IR*.85);c.stroke()}
-    c.fillStyle='#0b0808';c.beginPath();c.arc(ix,iy,IR*.42,0,Math.PI*2);c.fill();
-    const lg=c.createLinearGradient(0,Y(lidY(s*EX,true)),0,Y(EY));lg.addColorStop(0,'rgba(60,35,30,.45)');lg.addColorStop(1,'rgba(60,35,30,0)');c.fillStyle=lg;c.fillRect(0,0,TS,TS);   // 上眼皮的陰影
-    c.fillStyle='rgba(255,255,255,.95)';c.beginPath();c.ellipse(ix-IR*.32,iy-IR*.35,IR*.16,IR*.14,0,0,Math.PI*2);c.fill();
-    c.fillStyle='rgba(255,255,255,.55)';c.beginPath();c.arc(ix+IR*.33,iy+IR*.3,IR*.07,0,Math.PI*2);c.fill();
-    c.restore();
-    // 眼線（內細外粗）＋外眼角眼尾
-    c.fillStyle='rgb(24,15,15)';c.beginPath();
-    xs.forEach((x,k)=>{const y=lidY(x,true);k?c.lineTo(X(x),Y(y)):c.moveTo(X(x),Y(y))});
-    const ox=s*(EX+RX),oy=lidY(ox,true);if(!male)c.lineTo(X(ox+s*.03),Y(oy+.022));
-    for(let k=40;k>=0;k--){const x=xs[k],t=k/40,w=(male?.006:.008)*(.25+t);c.lineTo(X(x),Y(lidY(x,true)+w))}
-    c.closePath();c.fill();
-    c.strokeStyle='rgba(20,12,12,.8)';c.lineWidth=2.4;                                     // 睫毛
-    for(let k=6;k<=40;k+=male?6:3){const x=xs[k],y=lidY(x,true)+.006,t=k/40,l=(male?.01:.02)*(.4+t);c.beginPath();c.moveTo(X(x),Y(y));c.quadraticCurveTo(X(x+s*l*.3),Y(y+l*.9),X(x+s*l*.8),Y(y+l*1.1));c.stroke()}
-    c.strokeStyle=rgbCss(mixC(p.skin,[90,50,45],.6),.45);c.lineWidth=3;c.beginPath();      // 雙眼皮
-    xs.forEach((x,k)=>{if(k<4)return;const y=lidY(x,true)+.022+.006*Math.sin(k/40*Math.PI);k>4?c.lineTo(X(x),Y(y)):c.moveTo(X(x),Y(y))});c.stroke();
-    c.strokeStyle='rgba(95,60,55,.35)';c.lineWidth=2.5;c.beginPath();                        // 下眼線
-    xs.forEach((x,k)=>{const y=lidY(x,false);k?c.lineTo(X(x),Y(y)):c.moveTo(X(x),Y(y))});c.stroke();
-    soft(s*EX,EY-RY*.62-.025,.08,hi,.16,1.5,.35);                                        // 臥蠶
-    soft(s*(EX-RX*.95),EY,.018,[240,150,150],.4);                                      // 內眼角
-  }
-  if(avSkinM.map)avSkinM.map.dispose();avSkinM.map=canvasTex(T);avSkinM.needsUpdate=true;
-  add(g,avSkinM);
-  const zAt=(x,y)=>{const d=Math.hypot(x/sh.W,y/sh.YT);return d>=1?0:shapeZ(sh,x,y)};
-  // 3) 耳朵
-  for(const s of[-1,1]){const[x,y,z]=headPt(sh,s,-.12,0),e=add(new THREE.SphereGeometry(1,20,14),avSkinM);e.scale.set(.05,.14,.1);e.position.set(x+s*.015,y,z-.03);e.rotation.y=-s*.25}
-  // 4) 頭髮
-  for(const[m,ring]of[[avHairM,true],[avHair2M,false]]){if(m.map)m.map.dispose();m.map=hairTexture(p.hair,ring);m.needsUpdate=true}
-  const st=p.style,vol=p.volume;
-  const hairline=x=>{const ax=Math.abs(x);
-    if(p.bangs){const base=male?.26:.2,clump=.025*Math.abs(Math.sin(x*28));return base+.05*ax*ax+clump}   // 瀏海：蓋住額頭，髮尾一撮撮
-    if(male)return .56-.25*ax*ax+.04*Math.sin(x*6);                                     // 男生：微微旁分的髮際線
-    return .7-.95*x*x};                                                                // 女生：中分、往兩側垂
-  {
-    const g=new THREE.SphereGeometry(1,170,100,0,Math.PI*2,0,Math.PI*.78),P=g.attributes.position;
-    const sideDown=st==='crop'?-.05:st==='ponytail'?-.08:st==='medium'?-.2:-.3;                               // 兩側頭髮蓋到哪裡
-    for(let i=0;i<P.count;i++){
-      const dx=P.getX(i),dy=P.getY(i),dz=P.getZ(i),[x,y,z]=headPt(sh,dx,dy,dz),[nx,ny,nz]=headNrm(sh,dx,dy,dz);
-      const hl=hairline(x),top=ssm(hl-.04,hl+.04,y),side=ssm(sh.W*.72,sh.W*.92,Math.abs(x)),back=1-ssm(-.08,.18,z);
-      let w=Math.max(top,side,back);w=Math.min(w,Math.max(ssm(sideDown-.12,sideDown,y),1-ssm(-.28,-.02,z)));
-      const part=male?0:.018*G2(x,y,0,.75,.022,.35);
-      const thTop=p.hat?0:(male?.09:.07)*vol,th=(.055+thTop*Math.max(0,dy)+.015*Math.max(0,-dz)+(male&&st==='crop'?-.015*Math.max(0,-dy):0))*w-.04*(1-w)-part;
-      P.setXYZ(i,x+nx*th,y+ny*th,z+nz*th);
-    }
-    g.computeVertexNormals();add(g,avHairM);
-  }
-  const drape=(len,r0,r1,a0,a1,y0)=>{                                                 // 垂下來的頭髮（後面＋兩側）
-    const g=new THREE.CylinderGeometry(1,1,len,96,18,true,a0,a1),P=g.attributes.position;
-    for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i),t=(len/2-y)/len,ang=Math.atan2(x,z);
-      const r=sh.W*(r0+(r1-r0)*Math.sin(Math.min(1,t/.35)*Math.PI/2)-.06*t),tip=t>.8?(t-.8)/.2:0,cut=.12*Math.abs(Math.sin(ang*5))*tip;
-      P.setXYZ(i,x*r,y+cut*len*.5,z*r*(1-.15*t)-.05*t)}
-    g.computeVertexNormals();const m=add(g,avHair2M);m.position.y=y0-len/2;return m};
-  if(st==='long')drape(1.55,1,1.14,Math.PI*.38,Math.PI*1.24,.15);
-  if(st==='bob'){const m=drape(.72,1,1.12,Math.PI*.36,Math.PI*1.28,.12);m.scale.set(1.02,1,1.02)}
-  if(st==='medium')drape(.5,1,1.08,Math.PI*.5,Math.PI,.05);
-  if(st==='ponytail'){                                                               // 馬尾：後腦綁起、往下垂，上粗下細、微微彎
-    const bz=-(sh.RZb+.07),by=p.hat?.02:.12;
-    const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(0,by,bz+.02),new THREE.Vector3(0,by-.1,bz-.14),new THREE.Vector3(.015,by-.42,bz-.2),new THREE.Vector3(-.01,by-.72,bz-.14),new THREE.Vector3(.02,by-.92,bz-.04)]);
-    const N=60,M=20,fr=curve.computeFrenetFrames(N,false),pos=[],uvs=[],idx=[];
-    for(let i=0;i<=N;i++){const t=i/N,c0=curve.getPointAt(t),r=.14*(1-.75*t)+.05*Math.sin(Math.min(1,t*2.2)*Math.PI)+.015;
-      for(let j=0;j<=M;j++){const a=j/M*Math.PI*2,n=fr.normals[i].clone().multiplyScalar(Math.cos(a)).add(fr.binormals[i].clone().multiplyScalar(Math.sin(a)));pos.push(c0.x+n.x*r,c0.y+n.y*r,c0.z+n.z*r);uvs.push(j/M,1-t)}}
-    for(let i=0;i<N;i++)for(let j=0;j<M;j++){const a=i*(M+1)+j,b=a+M+1;idx.push(a,b,a+1,b,b+1,a+1)}
-    const tg=new THREE.BufferGeometry();tg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));tg.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));tg.setIndex(idx);tg.computeVertexNormals();add(tg,avHair2M);
-    const tie=add(new THREE.TorusGeometry(.085,.028,10,28),new THREE.MeshStandardMaterial({color:'#1b1b22',roughness:.6}));tie.position.set(0,by-.03,bz-.08);tie.lookAt(0,by-.1,bz-.4);
-  }
-  // 5) 帽子：棒球帽（預設）或毛帽
-  if(p.hat==='beanie'){
-    if(avHatM.map)avHatM.map.dispose();avHatM.map=knitTexture(p.hatColor);avHatM.needsUpdate=true;
-    const g=new THREE.SphereGeometry(1,96,60,0,Math.PI*2,0,Math.PI*.4),P=g.attributes.position;
-    for(let i=0;i<P.count;i++){const dx=P.getX(i),dy=P.getY(i),dz=P.getZ(i),[x,y,z]=headPt(sh,dx,dy,dz),[nx,ny,nz]=headNrm(sh,dx,dy,dz),th=.16+.06*Math.max(0,dy);P.setXYZ(i,x+nx*th,y+ny*th+.03,z+nz*th)}
-    g.computeVertexNormals();add(g,avHatM);
-    const rim=add(new THREE.TorusGeometry(1,.075,16,96),avHatM);rim.rotation.x=Math.PI/2;
-    const cy0=Math.cos(Math.PI*.4),k=Math.sqrt(1-cy0*cy0);rim.position.y=cy0*sh.YT+.04;rim.scale.set(sh.W*k*1.22,(sh.RZf+sh.RZb)/2*k*1.22,1);
-  }else if(p.hat==='cap'){
-    if(avHatM.map)avHatM.map.dispose();avHatM.map=capTexture(p.hatColor);avHatM.needsUpdate=true;
-    const TH=Math.PI*.4,off=(dy)=>.075+.03*Math.max(0,dy);
-    const g=new THREE.SphereGeometry(1,96,60,0,Math.PI*2,0,TH),P=g.attributes.position;
-    for(let i=0;i<P.count;i++){const dx=P.getX(i),dy=P.getY(i),dz=P.getZ(i),[x,y,z]=headPt(sh,dx,dy,dz),[nx,ny,nz]=headNrm(sh,dx,dy,dz),th=off(dy)+.03*Math.max(0,dz)*Math.max(0,dy);P.setXYZ(i,x+nx*th,y+ny*th,z+nz*th)}
-    g.computeVertexNormals();add(g,avHatM);
-    const btn=add(new THREE.SphereGeometry(.035,16,10),avHatM);btn.position.set(0,sh.YT+off(1)+.005,0);
-    // 帽子邊緣的點（跟帽身用完全一樣的公式，帽簷才會黏在帽子上）
-    const dyb=Math.cos(TH),kb=Math.sin(TH);
-    const rimPt=(ph,inset=0)=>{const dx=Math.sin(ph)*kb,dz=Math.cos(ph)*kb,[bx,by,bz]=headPt(sh,dx,dyb,dz),[nx,ny,nz]=headNrm(sh,dx,dyb,dz),o=off(dyb)+.03*Math.max(0,dz)*Math.max(0,dyb)-inset;return[bx+nx*o,by+ny*o,bz+nz*o]};
-    // 帽口內圈：把帽身下緣和頭之間的縫補起來，看不到帽子裡面
-    {const N=128,pos=[],idx=[];
-     for(let i=0;i<=N;i++){const ph=i/N*Math.PI*2,o=rimPt(ph),dx=Math.sin(ph)*kb,dz=Math.cos(ph)*kb,h=headPt(sh,dx,dyb,dz);pos.push(...o,...h)}
-     for(let i=0;i<N;i++){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2)}
-     const rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));rg.setIndex(idx);rg.computeVertexNormals();
-     add(rg,new THREE.MeshStandardMaterial({color:new THREE.Color().setRGB(...mixC(p.hatColor,[0,0,0],.3).map(v=>v/255)).convertSRGBToLinear(),roughness:.9,side:THREE.DoubleSide}))}
-    // 帽簷：從帽子前緣（稍微伸進帽身裡，接得密）往前伸出，微微往下彎
-    const NU=40,NV=12,pos=[],idx=[];
-    for(let j=0;j<=NV;j++)for(let i=0;i<=NU;i++){
-      const u=i/NU*2-1,v=j/NV,ph=u*.88,[bx,by,bz]=rimPt(ph,.015);
-      const L=(.46*Math.pow(Math.max(0,1-u*u),.7)+.03)*v;
-      pos.push(bx+Math.sin(ph)*L,by-.16*L-.05*u*u*v,bz+Math.cos(ph)*L);
-    }
-    for(let j=0;j<NV;j++)for(let i=0;i<NU;i++){const a=j*(NU+1)+i,b=a+1,c2=a+NU+1,d=c2+1;idx.push(a,c2,b,b,c2,d)}
-    const bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));bg.setIndex(idx);bg.computeVertexNormals();
-    const brimM=new THREE.MeshStandardMaterial({color:new THREE.Color().setRGB(...p.hatColor.map(v=>v/255)).convertSRGBToLinear(),roughness:.85,side:THREE.DoubleSide});
-    add(bg,brimM);
-  }
-  // 6) 眼鏡
-  if(p.glasses){
-    avFrameM.color.setRGB(...p.frameColor.map(v=>v/255)).convertSRGBToLinear();avFrameM.metalness=lum(p.frameColor)>110?.85:.2;
-    const zf=Math.max(zAt(EX,EY),zAt(0,-.04))+.07,rw=.13*p.es,rh=.095*p.es,cy=EY+.005,outline=[];
-    for(const s of[-1,1]){
-      const pts=[],cx=s*(EX+.01);
-      for(let k=0;k<=64;k++){const a=k/64*Math.PI*2,ca=Math.cos(a),sa=Math.sin(a);
-        const x=cx+rw*Math.sign(ca)*Math.pow(Math.abs(ca),.6),y=cy+rh*Math.sign(sa)*Math.pow(Math.abs(sa),.6)*(sa<0?.92:1);pts.push(new THREE.Vector3(x,y,zf-.012*Math.abs(x-cx)/rw))}
-      add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,true),96,.0065,6,true),avFrameM);
-      const shp=new THREE.Shape(pts.map(v=>new THREE.Vector2(v.x,v.y))),lens=new THREE.Mesh(new THREE.ShapeGeometry(shp,32),avLensM);lens.position.z=zf-.004;head.add(lens);
-      const hx=cx+s*rw,hz=zf-.012,[ex,ey,ez]=headPt(sh,s,-.05,-.15),[sx,,sz]=headPt(sh,s*.97,EY/sh.YT,.25);   // 鏡腳：貼著臉側往後掛到耳朵
-      add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(hx,cy+rh*.5,hz),new THREE.Vector3(sx+s*.025,cy+.02,Math.min(hz-.05,sz+.02)),new THREE.Vector3(ex+s*.015,ey,ez)]),24,.006,6,false),avFrameM);
-    }
-    add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(-(EX+.01-rw),cy+rh*.3,zf),new THREE.Vector3(0,cy+rh*.55,zf+.012),new THREE.Vector3(EX+.01-rw,cy+rh*.3,zf)]),16,.006,6,false),avFrameM);
-  }
-}
-/* ---- 從掃描量出參數（只取數值與顏色，不使用照片本身） ---- */
-function median3(arr){if(!arr.length)return null;const k=q=>{const v=arr.map(a=>a[q]).sort((a,b)=>a-b);return v[v.length>>1]};return[k(0),k(1),k(2)]}
-function sampleColors(cap,S,th,x0,y0,x1,y1,step=2){
-  const out=[];x0=Math.max(0,x0|0);y0=Math.max(0,y0|0);x1=Math.min(cap.W,x1|0);y1=Math.min(cap.H,y1|0);
-  for(let y=y0;y<y1;y+=step)for(let x=x0;x<x1;x+=step){if(S&&S(x,y)<th)continue;const i=(y*cap.W+x)*4;out.push([cap.img[i],cap.img[i+1],cap.img[i+2]])}
-  return out;
-}
-function trimmedMean(cols,lo=.3,hi=.8){                                              // 依亮度排序，去掉最暗（陰影）與最亮（反光）的部分
-  if(cols.length<10)return median3(cols);cols.sort((a,b)=>lum(a)-lum(b));const s=cols.slice(cols.length*lo|0,cols.length*hi|0);
-  return[0,1,2].map(q=>s.reduce((t,c)=>t+c[q],0)/s.length);
-}
-function frac(cap,S,th,x0,y0,x1,y1){let n=0,h=0;for(let y=Math.max(0,y0);y<Math.min(cap.H,y1);y+=3)for(let x=Math.max(0,x0);x<Math.min(cap.W,x1);x+=3){n++;if(S(x,y)>th)h++}return n?h/n:0}
-function measureLook(cap,gender,all=[]){
-  const{lm,W,H}=cap,P=i=>[lm[i].x*W,lm[i].y*H],D=(a,b)=>Math.hypot(P(a)[0]-P(b)[0],P(a)[1]-P(b)[1]);
-  const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
-  const fw=D(234,454),fh=D(10,152);
-  const xs=OVAL.map(i=>P(i)[0]),ys=OVAL.map(i=>P(i)[1]),fx0=Math.min(...xs),fx1=Math.max(...xs),fy0=Math.min(...ys),fy1=Math.max(...ys),fwid=fx1-fx0,fhei=fy1-fy0;
-  const kw=1,elong=cl((fh/fw)/1.14,.9,1.12),jaw=cl(.74+(D(172,397)/fw-.72)*.9,.66,.86);
-  const es=cl(((D(33,133)+D(362,263))/2/fw)/.2,.94,1.08)*1.06,esp=cl((Math.hypot((P(33)[0]+P(133)[0]-P(362)[0]-P(263)[0])/2,(P(33)[1]+P(133)[1]-P(362)[1]-P(263)[1])/2)/fw)/.46,.95,1.05);
-  const ls=cl((D(0,17)/fh)/.1,.85,1.2);
-  // 膚色：兩頰＋額頭＋下巴的小區塊（只取臉部皮膚），去掉陰影與反光後平均
-  const r=fw*.06,patch=[50,280,151,199].flatMap(i=>{const[x,y]=P(i);return sampleColors(cap,cap.faceS,.7,x-r,y-r,x+r,y+r,1)});
-  const raw=trimmedMean(patch,.35,.85)||[222,184,160];
-  const skin=mixC(raw,mixC(raw,[255,255,255],.35),.5).map(v=>Math.min(255,v));            // 保留原本膚色色相，只提亮一點
-  // 帽子：分割模型常把帽子當成「頭髮」，所以另外比對「額頭上方」與「兩側鬢角」的顏色與質感
-  const browY0=(P(105)[1]+P(334)[1])/2;
-  const hy0=fy0-fhei*.45,hy1=fy0-fhei*.02,others=(x,y)=>Math.max(cap.clothS?cap.clothS(x,y):0,cap.otherS?cap.otherS(x,y):0);
-  const topS=(x,y)=>Math.max(cap.hairS(x,y),others(x,y));
-  const hatF=frac(cap,others,.5,fx0+fwid*.1,hy0,fx1-fwid*.1,hy1),topOcc=frac(cap,topS,.5,fx0+fwid*.1,hy0,fx1-fwid*.1,hy1);
-  const topCols=sampleColors(cap,topS,.5,fx0+fwid*.1,hy0,fx1-fwid*.1,hy1,3);
-  const sideCols=[...sampleColors(cap,cap.hairS,.6,fx0-fwid*.25,browY0-fhei*.1,fx0+fwid*.06,fy0+fhei*.65,2),...sampleColors(cap,cap.hairS,.6,fx1-fwid*.06,browY0-fhei*.1,fx1+fwid*.25,fy0+fhei*.65,2)];
-  const topC=trimmedMean(topCols.slice(),.2,.8),sideC=trimmedMean(sideCols.slice(),.3,.85);
-  const dist=(a,b)=>a&&b?Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]):0;
-  const sd=cols=>{if(cols.length<10)return 99;const L=cols.map(lum),m=L.reduce((a,b)=>a+b,0)/L.length;return Math.sqrt(L.reduce((a,b)=>a+(b-m)**2,0)/L.length)};
-  const sat=c=>c?(Math.max(...c)-Math.min(...c))/Math.max(1,Math.max(...c)):0;
-  // 眉毛顏色（通常接近天生髮色）：眉毛位置最暗的那三成
-  const bR=fw*.025,browCols=[70,63,105,66,107,336,296,334,293,300].flatMap(i=>{const[x,y]=P(i);return sampleColors(cap,null,0,x-bR,y-bR,x+bR,y+bR,1)});
-  const browC=trimmedMean(browCols,0,.3);
-  // 帽簷：額頭上方有一條「又直又長」的明暗交界線（頭髮的髮際線是參差的，不會這麼整齊）
-  let brim=0;{const L=(x,y)=>{const i=((y|0)*W+(x|0))*4;return cap.img[i]*.299+cap.img[i+1]*.587+cap.img[i+2]*.114};
-    const xa=fx0+fwid*.2,xb=fx1-fwid*.2;
-    for(let y=Math.max(1,fy0-fhei*.2|0);y<Math.min(H-2,fy0+fhei*.12);y++){let n=0,h=0;for(let x=xa;x<xb;x+=2){n++;if(Math.abs(L(x,y+2)-L(x,y-1))>22)h++}brim=Math.max(brim,n?h/n:0)}}
-  const topVsBrow=topC&&browC?lum(topC)-lum(browC):0;
-  const hat=hatF>.3                                                                    // 分割模型直接認出帽子
-    ||(topOcc>.5&&sideCols.length>40&&dist(topC,sideC)>55)                              // 頭頂顏色跟兩側頭髮差很多
-    ||(topOcc>.4&&(topVsBrow>55||sat(topC)>.4))                                         // 頭頂比眉毛亮很多、或是很鮮豔的顏色
-    ||(topOcc>.4&&brim>.55);                                                            // 有整齊的帽簷線
-  // 帽子顏色：直接取額頭正上方一小條（帽子一定會蓋住的位置），排除皮膚，去掉陰影與反光；不靠分割結果，避免把背景牆面算進來
-  const capBand=sampleColors(cap,(x,y)=>1-cap.faceS(x,y),.5,fx0+fwid*.25,fy0-fhei*.2,fx1-fwid*.25,fy0-fhei*.02,1);
-  const hatColor=trimmedMean(capBand,.25,.75)||topC||[60,60,64];
-  // 髮色：戴帽子時只看兩側鬢角，並排除跟帽子顏色接近的像素；沒戴帽子時看頭頂＋兩側。都會去掉陰影與反光
-  // 側面掃描（左側／右側）：看頭的「後方、耳朵以下」有沒有頭髮 → 綁起來的長髮（馬尾）也看得到
-  let backF=0,backCols=[];
-  for(const c of all){if(c.id!=='left'&&c.id!=='right')continue;
-    const Q=i=>[c.lm[i].x*c.W,c.lm[i].y*c.H],ox=OVAL.map(i=>Q(i)[0]),oy=OVAL.map(i=>Q(i)[1]),x0=Math.min(...ox),x1=Math.max(...ox),y0=Math.min(...oy),y1=Math.max(...oy),w=x1-x0,h=y1-y0;
-    const dir=Math.sign(Q(1)[0]-(x0+x1)/2)||1,edgeX=dir>0?x0:x1,xa=dir>0?edgeX-w*1.1:edgeX,xb=dir>0?edgeX:edgeX+w*1.1,ya=(Q(234)[1]+Q(454)[1])/2,yb=y1+h*.9;
-    backF=Math.max(backF,frac(c,c.hairS,.5,xa,ya,xb,yb));backCols.push(...sampleColors(c,c.hairS,.7,xa,ya,xb,yb,3))}
-  // 髮色：戴帽子時用兩側鬢角＋後面露出來的頭髮（排除跟帽子顏色接近的），都不夠時參考眉毛顏色；沒戴帽子時看頭頂＋兩側。都會去掉陰影與反光
-  let hairCols=hat?[...sideCols,...backCols].filter(c=>dist(c,hatColor)>45):sampleColors(cap,cap.hairS,.8,fx0-fwid*.35,fy0-fhei*.5,fx1+fwid*.35,fy1,3);
-  let hair=trimmedMean(hairCols,.35,.85)||(browC?mixC(browC,[255,255,255],.08):null)||[40,30,28];
-  {const l=lum(hair),k=1.15;hair=hair.map(v=>cl(l+(v-l)*k,0,255))}                      // 髮色稍微加飽和
-  // 髮長：下巴高度與下巴以下兩側有沒有頭髮
-  const sideF=(ya,yb)=>(frac(cap,cap.hairS,.5,fx0-fwid*.45,ya,fx0-fwid*.02,yb)+frac(cap,cap.hairS,.5,fx1+fwid*.02,ya,fx1+fwid*.45,yb))/2;
-  const below=sideF(fy1,fy1+fhei*.7),jawLv=sideF(fy0+fhei*.55,fy1);
-  const len=below>.22?'long':backF>.18?'tied':jawLv>.25?'medium':'short';           // tied：正面看不到、側面看得到後面垂下的頭髮＝馬尾
-  // 瀏海：眉毛到額頭上緣之間有頭髮
-  const browY=(P(105)[1]+P(334)[1])/2,bangs=!hat&&frac(cap,cap.hairS,.5,fx0+fwid*.15,P(10)[1],fx1-fwid*.15,browY-fhei*.03)>.35;
-  const volume=cl(1+(topOcc-.4)*.6,.85,1.3);
-  // 眼鏡：眼睛附近被「配件」覆蓋，或鼻樑上有明顯的橫向線條（鏡架）
-  const ey0=browY,ey1=(P(1)[1]+P(6)[1])/2;
-  const glassF=cap.otherS?frac(cap,cap.otherS,.5,fx0,ey0,fx1,ey1):0;
-  const edge=(cx,cy,hw,hh)=>{let s=0,n=0;for(let y=cy-hh|0;y<cy+hh;y++)for(let x=cx-hw|0;x<cx+hw;x++){const i=(y*W+x)*4,j=((y+1)*W+x)*4;if(i<0||j>=cap.img.length)continue;s+=Math.abs(lum([cap.img[i],cap.img[i+1],cap.img[i+2]])-lum([cap.img[j],cap.img[j+1],cap.img[j+2]]));n++}return n?s/n:0};
-  const[bx,by]=P(6),[rx,ry]=P(151),bridge=edge(bx,by,fw*.05,fh*.035),ref=edge(rx,ry,fw*.05,fh*.035);
-  const glasses=glassF>.06||bridge>ref*2.6+3;
-  const fc=cap.otherS?trimmedMean(sampleColors(cap,cap.otherS,.6,fx0,ey0,fx1,ey1,2),.2,.6):null;
-  const frameColor=fc&&lum(fc)<100?fc:[200,204,212];
-  // 眼珠顏色
-  let iris=[78,52,40];
-  if(lm.length>473){const cols=[468,473].flatMap(i=>{const[x,y]=P(i),rr=Math.max(2,D(33,133)*.07);return sampleColors(cap,null,0,x-rr,y-rr,x+rr,y+rr,1)});
-    const m=trimmedMean(cols,.2,.7);if(m)iris=mixC(m,[78,52,40],.35).map(v=>v*1.15)}
-  // 髮型：性別外觀（可用時）＋髮長
-  const g=gender||(len==='long'||len==='tied'?'female':null);
-  const style=len==='tied'?'ponytail':g==='male'?(len==='short'?'crop':'medium'):g==='female'?(len==='long'?'long':'bob'):(len==='long'?'long':len==='medium'?'bob':'crop');
-  const lip=mixC([226,112,122],raw,.12),brow=mixC(hair,[25,18,16],lum(hair)>120?.45:.2);
-  return{kw,elong,jaw,es,esp,ls,skin,hair,iris,lip,brow,style,bangs,volume,hat:hat?'cap':false,hatColor,glasses,frameColor,gender:g};
-}
-/* ---- 性別外觀（只用來挑預設髮型，可在面板上手動換）：免費的 face-api.js，從 CDN 載入，失敗或太久就略過 ---- */
-let faceApiP=null;
-function loadFaceApi(){
-  if(!faceApiP)faceApiP=(async()=>{const fa=await import('https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.esm.js');const url='https://cdn.jsdelivr.net/npm/@vladmandic/face-api/model/';
-    await fa.nets.tinyFaceDetector.loadFromUri(url);await fa.nets.ageGenderNet.loadFromUri(url);return fa})().catch(e=>{console.warn('face-api 載入失敗，改用髮長判斷髮型',e);return null});
-  return faceApiP;
-}
-async function estimateGender(canvas){
-  try{
-    const fa=await Promise.race([loadFaceApi(),new Promise(r=>setTimeout(()=>r(null),5000))]);if(!fa)return null;
-    const r=await Promise.race([fa.detectSingleFace(canvas,new fa.TinyFaceDetectorOptions({inputSize:416,scoreThreshold:.3})).withAgeAndGender(),new Promise(r=>setTimeout(()=>r(null),3000))]);
-    return r&&r.genderProbability>.72?r.gender:null;
-  }catch(e){console.warn(e);return null}
-}
 
 /* ================= orbit ================= */
 let rotY=.35,rotX=.12,dist=7.2,drag=null,pinch=null;
@@ -940,32 +650,6 @@ function bakeHead(caps,o){
 
 /* ================= scan (multi-angle) ================= */
 const video=document.createElement('video');video.playsInline=true;video.muted=true;
-let scanBox=null,faceBox=null;
-// 房間中央浮在空中的掃描畫面：即時鏡頭（臉＋上半身）＋框住臉的括號
-const stageCan=document.createElement('canvas');stageCan.width=600;stageCan.height=800;const stageCtx=stageCan.getContext('2d');
-const stageTex=new THREE.CanvasTexture(stageCan);stageTex.encoding=THREE.sRGBEncoding;
-const stageMesh=new THREE.Mesh(new THREE.PlaneGeometry(2.4,3.2),new THREE.MeshBasicMaterial({map:stageTex,transparent:true,depthWrite:false}));
-stageMesh.position.set(0,HEAD_Y-.3,0);stageMesh.visible=false;scene.add(stageMesh);
-function updateStage(W,H,hasFace){
-  const cw=stageCan.width,ch=stageCan.height,g=stageCtx;g.clearRect(0,0,cw,ch);
-  let sx,sy,sw,sh;
-  if(hasFace&&scanBox){const[b0,b1,b2,b3]=scanBox,bw=b2-b0,bh=b3-b1,cx=(b0+b2)/2,cy=(b1+b3)/2;sh=Math.max(bh,bw*ch/cw);sw=sh*cw/ch;sx=cx-sw/2;sy=cy-sh/2}
-  else{sh=H;sw=sh*cw/ch;sx=(W-sw)/2;sy=0}
-  if(sh>H){sh=H;sw=sh*cw/ch}if(sw>W){sw=W;sh=sw*ch/cw}                                       // 裁切範圍限制在鏡頭畫面內，不留黑邊
-  sx=Math.min(Math.max(sx,0),W-sw);sy=Math.min(Math.max(sy,0),H-sh);
-  g.save();g.beginPath();g.roundRect?g.roundRect(0,0,cw,ch,28):g.rect(0,0,cw,ch);g.clip();
-  g.translate(cw,0);g.scale(-1,1);g.drawImage(frame,sx,sy,sw,sh,0,0,cw,ch);g.restore();       // 鏡像，跟照鏡子一樣
-  if(hasFace&&faceBox){const m=x=>cw-(x-sx)/sw*cw,n=y=>(y-sy)/sh*ch;
-    drawBrackets(g,[m(faceBox[2]),n(faceBox[1]),m(faceBox[0]),n(faceBox[3])],state==='scan'?progress:0,cw*1.6)}
-  stageTex.needsUpdate=true;
-}
-function drawBrackets(g,b,p,W){
-  const[x0,y0,x1,y1]=b,L=Math.min(x1-x0,y1-y0)*.13,lw=Math.max(2,W/420);                     // 細線、短短的角
-  g.save();g.lineWidth=lw;g.lineCap='butt';g.shadowColor='rgba(0,0,0,.25)';g.shadowBlur=lw;
-  g.strokeStyle=p>0?`rgba(${255-146*p|0},${255-130*p|0},255,.95)`:'rgba(235,238,242,.9)';            // 保持不動時，括號慢慢變成主色藍紫
-  for(const[x,y,dx,dy]of[[x0,y0,1,1],[x1,y0,-1,1],[x0,y1,1,-1],[x1,y1,-1,-1]]){g.beginPath();g.moveTo(x+dx*L,y);g.lineTo(x,y);g.lineTo(x,y+dy*L);g.stroke()}
-  g.restore();
-}
 const frame=document.createElement('canvas'),fctx=frame.getContext('2d',{willReadFrequently:true});
 const prev=$('preview'),pctx=prev.getContext('2d');
 let face=null,seg=null,stream=null,running=false;
@@ -988,7 +672,9 @@ let scanIdx=0,caps=[],front=null,facePresent=false;
 const STAGES=[
   {id:'front',name:'正面',tip:'正面看鏡頭、頭擺正，保持不動',yaw:[-9,9],pit:[-30,30]},
   {id:'left',name:'左側',tip:'慢慢把頭轉向你的左邊（約 40°），眼睛仍看向畫面',yaw:[24,72],pit:[-15,15]},
-  {id:'right',name:'右側',tip:'慢慢把頭轉向你的右邊（約 40°），眼睛仍看向畫面',yaw:[-72,-24],pit:[-15,15]}
+  {id:'right',name:'右側',tip:'慢慢把頭轉向你的右邊（約 40°），眼睛仍看向畫面',yaw:[-72,-24],pit:[-15,15]},
+  {id:'up',name:'抬頭',tip:'下巴微微抬高，露出下巴與鼻孔，保持不動',yaw:[-14,14],pit:[-50,-9]},
+  {id:'down',name:'低頭',tip:'慢慢低頭，讓鏡頭看到額頭與頭頂，保持不動',yaw:[-14,14],pit:[9,50]}
 ];
 const stageList=$('stageList');
 stageList.innerHTML=STAGES.map(s=>'<li data-st="'+s.id+'">'+s.name+'</li>').join('');
@@ -1001,7 +687,7 @@ function refreshStages(){
     dialT.style.left=(50-(st.yaw[0]+st.yaw[1])/2/75*42)+'%';dialT.style.top=(50+(st.pit[0]+st.pit[1])/2/55*42)+'%';
     dialT.style.width=Math.max(14,(st.yaw[1]-st.yaw[0])/75*84)+'%';dialT.style.height=Math.max(14,(st.pit[1]-st.pit[0])/55*84)+'%';
   }
-  dial.hidden=true;                                   // 改用括號框，不顯示方向圓盤
+  dial.hidden=state!=='scan';
   $('skipBtn').disabled=!(state==='scan'&&scanIdx>0);
   $('finishBtn').disabled=!(state==='scan'&&scanIdx>0);
   updateCue();
@@ -1042,7 +728,7 @@ async function startCam(){
 }
 function stopCam(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;running=false;$('camBtn').textContent='開啟鏡頭'}
 $('camBtn').addEventListener('click',()=>{running?stopCam():startCam()});
-function restart(){show.reset();lastLook=null;lastAi=null;try{updateLookBtns()}catch(e){}settled=false;settleP=0;state='scan';scanIdx=0;caps=[];front=null;progress=0;baseRatio=.45;poseT.yaw=poseT.pitch=poseT.roll=0;refreshStages();setStatus('重新掃描：請先正面看鏡頭','busy')}
+function restart(){show.reset();settled=false;settleP=0;state='scan';scanIdx=0;caps=[];front=null;progress=0;baseRatio=.45;poseT.yaw=poseT.pitch=poseT.roll=0;refreshStages();setStatus('重新掃描：請先正面看鏡頭','busy')}
 $('againBtn').addEventListener('click',restart);
 $('skipBtn').addEventListener('click',()=>{if(state!=='scan'||scanIdx===0)return;scanIdx++;progress=0;if(scanIdx>=STAGES.length)finishScan();else refreshStages()});
 $('finishBtn').addEventListener('click',()=>{if(state==='scan'&&scanIdx>0)finishScan()});
@@ -1080,22 +766,16 @@ function loop(now){
     }else{lastCenter=m.center;lastYaw=yawDeg;lastPit=pitDeg}
     spdC+=(Math.min(vC,3)-spdC)*ea;spdA+=(Math.min(vA,200)-spdA)*ea;
     still=spdC<.22&&spdA<10;                    // 臉的位置每秒移動不到臉寬的 22%、角度每秒變化不到 10° 才算靜止
-    // 掃描範圍：臉＋上半身，用四個角的括號框標示（平滑跟隨，不會抖）
-    {let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const i of OVAL){const x=lm[i].x*W,y=lm[i].y*H;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
-     const fw=x1-x0,fh=y1-y0,cx=(x0+x1)/2,bw=fw*2.5,t=[Math.max(0,cx-bw/2),Math.max(0,y0-fh*.45),Math.min(W,cx+bw/2),Math.min(H,y1+fh*1.35)];
-     if(!scanBox)scanBox=t.slice();else for(let q=0;q<4;q++)scanBox[q]+=(t[q]-scanBox[q])*.25;    // 送給 AI 的範圍：臉＋上半身
-     const f=[x0+fw*.06,y0+fh*.12,x1-fw*.06,y1+fh*.02];                                          // 括號只框臉（額頭到下巴），跟參考圖一樣
-     if(!faceBox)faceBox=f.slice();else for(let q=0;q<4;q++)faceBox[q]+=(f[q]-faceBox[q])*.25;}
-    drawBrackets(pctx,faceBox,state==='scan'?progress:0,W);
-    if(state==='scan')updateStage(W,H,true);
+    pctx.strokeStyle='#6d7dff';pctx.lineWidth=Math.max(2,W/400);pctx.beginPath();
+    OVAL.forEach((i,j)=>{const x=lm[i].x*W,y=lm[i].y*H;j?pctx.lineTo(x,y):pctx.moveTo(x,y)});pctx.closePath();pctx.stroke();
+    pctx.fillStyle='rgba(255,255,255,.7)';for(let i=0;i<468;i+=3)pctx.fillRect(lm[i].x*W-1,lm[i].y*H-1,2,2);
     // 小圓盤：白點＝你現在頭的方向，藍框＝這一步要到的位置（畫面是鏡像，與鏡子一致）
     dialD.style.left=(50-clamp(yawDeg,-75,75)/75*42)+'%';dialD.style.top=(50+clamp(pitDeg,-55,55)/55*42)+'%';dialD.style.opacity=1;
     // 掃描中黑色剪影也會跟著你轉頭（被掃描的那一塊會轉向前方的攝影機）
     if(state==='done'||state==='scan'||state==='show'){poseT.yaw=clamp(m.yawN*1.1,-.7,.7);poseT.roll=-m.roll;poseT.pitch=clamp((m.ratio-baseRatio)*1.6,-.35,.35);lostAt=0}
   }else{
     lastCenter=null;lastYaw=null;spdC=1;spdA=99;dialD.style.opacity=.2;
-    if(state==='scan')updateStage(W,H,false);
-    if(state==='done'){if(!lostAt)lostAt=now;else if(now-lostAt>2500&&$('verdict').hidden){restart()}}
+    if(state==='done'){if(!lostAt)lostAt=now;else if(now-lostAt>2500&&$('verdict').hidden&&$('ask').hidden){restart()}}
   }
   facePresent=!!lm;
   if(state==='scan'&&!settled){                // 開始掃描前：先確認使用者站定、靜止約 1 秒
@@ -1136,11 +816,10 @@ function loop(now){
 
 function segmentFrame(canvas,W,H){
   const res=seg.segment(canvas);const cm=res.confidenceMasks;const mw=cm[0].width,mh=cm[0].height;
-  const hairP=cm[1].getAsFloat32Array().slice(),faceP=cm[3].getAsFloat32Array().slice();
-  const clothP=cm[4]?cm[4].getAsFloat32Array().slice():null,otherP=cm[5]?cm[5].getAsFloat32Array().slice():null;res.close();   // 衣物、配件（帽子、眼鏡）
+  const hairP=cm[1].getAsFloat32Array().slice(),faceP=cm[3].getAsFloat32Array().slice();res.close();
   const sample=A=>(x,y)=>{const fx=Math.max(0,Math.min(mw-1.001,x*mw/W-.5)),fy=Math.max(0,Math.min(mh-1.001,y*mh/H-.5));const i=fx|0,j=fy|0,u=fx-i,v=fy-j,o=j*mw+i;
     return A[o]*(1-u)*(1-v)+A[o+1]*u*(1-v)+A[o+mw]*(1-u)*v+A[o+mw+1]*u*v};
-  return{hairS:sample(hairP),faceS:sample(faceP),clothS:clothP&&sample(clothP),otherS:otherP&&sample(otherP)};
+  return{hairS:sample(hairP),faceS:sample(faceP)};
 }
 function captureStage(lm,W,H,m,yawDeg,pitDeg,now){
   const st=STAGES[scanIdx];
@@ -1162,9 +841,9 @@ function captureStage(lm,W,H,m,yawDeg,pitDeg,now){
   if(st.id==='up'&&bd>-5)return bad('再把下巴抬高一點');
   if(st.id==='down'&&bd<5)return bad('再低頭一點');
   const fl=$('flash');fl.style.transition='none';fl.style.opacity=.9;requestAnimationFrame(()=>{fl.style.transition='opacity .5s';fl.style.opacity=0});
-  show.onCapture(st.id);
+  show.onCapture(st.id);sfx.scanOk();
   const sg=segmentFrame(cv,W,H);
-  const cap={fit,W,H,img,hairS:sg.hairS,faceS:sg.faceS,clothS:sg.clothS,otherS:sg.otherS,lm,id:st.id,box:scanBox?scanBox.slice():[0,0,W,H]};
+  const cap={fit,W,H,img,hairS:sg.hairS,faceS:sg.faceS,lm,id:st.id};
   if(scanIdx===0){
     snapCan.width=W;snapCan.height=H;snapCan.getContext('2d').drawImage(cv,0,0);snapTex.needsUpdate=true;
     baseRatio=m.ratio;front={cap,F:Fr,fm,W,H,cv};
@@ -1189,126 +868,51 @@ function avgColor(cap,S,th,x0,y0,x1,y1){
   return n>20?[r/n,g/n,b/n]:null;
 }
 function finishScan(){
-  state='busy';progress=0;refreshStages();setStatus('正在分析你的特徵、生成虛擬人像…','busy');
-  setTimeout(async()=>{const g=await estimateGender(front.cv);try{await doBuild(g)}catch(e){console.error(e);state='scan';scanIdx=0;caps=[];front=null;refreshStages();setStatus('合成失敗，請重新掃描','warn')}},40);
+  state='busy';progress=0;refreshStages();setStatus('正在把各個角度合成完整頭像…','busy');
+  setTimeout(()=>{try{doBuild()}catch(e){console.error(e);state='scan';scanIdx=0;caps=[];front=null;refreshStages();setStatus('合成失敗，請重新掃描','warn')}},40);
 }
-async function doBuild(gender){
-  // 先做好網頁內建的 3D 頭像（AI 失敗時的備案）；使用者同意的話，再請 AI 生成迷你分身，成功就用 AI 的圖
-  lastLook=measureLook(front.cap,gender,caps);
-  buildStylized(lastLook);head.visible=false;lastAi=null;
-  if(await askAiConsent()){
-    const tips=['AI 正在把你做成迷你分身…','正在幫迷你分身挑衣服…','正在調整電影感燈光…','快好了，再等一下…'];let ti=0;
-    setStatus(tips[0],'busy');const tick=setInterval(()=>setStatus(tips[++ti%tips.length],'busy'),3500);
-    const bx=front.cap.box,crop=document.createElement('canvas');crop.width=Math.round(bx[2]-bx[0]);crop.height=Math.round(bx[3]-bx[1]);   // 只送括號框內（臉＋上半身）
-    crop.getContext('2d').drawImage(front.cv,bx[0],bx[1],crop.width,crop.height,0,0,crop.width,crop.height);
-    const{imageBase64,mimeType}=canvasToBase64(crop,{maxSide:768});
-    const r=await generateMiniAvatarFromFace(imageBase64,mimeType,{timeoutMs:45000});
-    clearInterval(tick);
-    if(state!=='busy')return;                               // 等待中使用者按了重新生成
-    if(r.ok){lastAi=r.dataUrl;if(!(await buildFigure(lastAi)))await buildPoster(lastAi)}
-    else{console.warn('AI 分身失敗，改用 3D 頭像：',r.code,r.message);setStatus('AI 這次沒成功（'+r.message+'），改用 3D 頭像','warn')}
+function doBuild(){
+  // 只做「臉」：膚色頭殼 + 各角度照片只貼在臉的範圍（正面與左右側臉頰、耳前），不建頭髮
+  const{cap,fm,W,H}=front,lm=cap.lm;
+  const xs=OVAL.map(i=>lm[i].x*W),ys=OVAL.map(i=>lm[i].y*H);
+  const fx0=Math.min(...xs),fx1=Math.max(...xs),fy0=Math.min(...ys),fy1=Math.max(...ys),fwid=fx1-fx0,fhei=fy1-fy0;
+  const skinC=avgColor(cap,cap.faceS,.7,fx0,fy0,fx1,fy1)||[233,191,160];
+  // 每張照片各自的臉輪廓（向外放大一圈），只有落在輪廓內的像素才會被拿來貼頭殼，避免把頭髮、背景貼上去
+  const zone=caps.map(c=>{
+    const px=OVAL.map(i=>c.lm[i].x*c.W),py=OVAL.map(i=>c.lm[i].y*c.H),cx=px.reduce((q,v)=>q+v,0)/px.length,cy=py.reduce((q,v)=>q+v,0)/py.length;
+    const mk=(kx,ky)=>px.map((x,i)=>[cx+(x-cx)*kx,cy+(py[i]-cy)*ky]);
+    const inner=mk(1.0,1.0),outer=mk(1.12,1.06);
+    return(u,v)=>inPoly(u,v,inner)?1:inPoly(u,v,outer)?.3:0;
+  });
+  const o={TW:1024,TH:512,shape:fm.shape,skinFb:skinC,hairFb:[0,0,0]};
+  const out=bakeHead(caps.map((c,i)=>({fit:c.fit,W:c.W,H:c.H,img:c.img,hairS:()=>0,okS:zone[i]})),o);
+  const put=(can,data)=>{can.width=o.TW;can.height=o.TH;can.getContext('2d').putImageData(new ImageData(data,o.TW,o.TH),0,0)};
+  put(skinCan,out.skin);skinTex.needsUpdate=true;
+  skinM.color.set(hex(...skinC));
+  { // 臉的貼圖：正面照片 + 以臉輪廓為界的柔邊透明度（輪廓稍微內縮，避免帶到頭髮與背景）
+    snapCan.width=W;snapCan.height=H;const sc=snapCan.getContext('2d');sc.drawImage(front.cv,0,0);
+    const mc=document.createElement('canvas');mc.width=W;mc.height=H;const mctx=mc.getContext('2d');
+    const px=OVAL.map(i=>lm[i].x*W),py=OVAL.map(i=>lm[i].y*H),cx=px.reduce((q,v)=>q+v,0)/px.length,cy=py.reduce((q,v)=>q+v,0)/py.length;
+    mctx.fillStyle='#fff';mctx.beginPath();px.forEach((x,i)=>{const X=cx+(x-cx)*.97,Y=cy+(py[i]-cy)*.97;i?mctx.lineTo(X,Y):mctx.moveTo(X,Y)});mctx.closePath();mctx.fill();
+    const md=mctx.getImageData(0,0,W,H).data,fa=new Float32Array(W*H);for(let k=0;k<W*H;k++)fa[k]=md[k*4]/255;
+    const bl=blurAlpha(fa,W,H,Math.max(2,Math.round(fwid/45)),2),id=sc.getImageData(0,0,W,H);
+    const GRAY=LOOK.gray,HZ=LOOK.haze;                 // 黑白程度、磨砂霧感（參數在檔案最上方 LOOK）
+    for(let k=0;k<W*H;k++){const t=Math.max(0,Math.min(1,(bl[k]-.3)/.4));id.data[k*4+3]=255*t*t*(3-2*t);
+      const d=id.data,r=d[k*4],g=d[k*4+1],b=d[k*4+2],L=.299*r+.587*g+.114*b;
+      d[k*4]=(r+(L-r)*GRAY)*(1-HZ)+205*HZ;d[k*4+1]=(g+(L-g)*GRAY)*(1-HZ)+206*HZ;d[k*4+2]=(b+(L-b)*GRAY)*(1-HZ)+210*HZ}
+    sc.putImageData(id,0,0);snapTex.needsUpdate=true;
   }
-  head.visible=true;
+  faceM.color.set(0x000000);                       // 先以全黑剪影登場，揭曉那一刻才顯影
+  buildHead({face:faceGrid(fm),onlyFace:true});
   state='show';lostAt=0;refreshStages();
   $('againBtn').disabled=false;
-  const got=caps.length;
+  const got=caps.length,side=Math.max(fwid,fhei)*1.1;
   show.run(()=>{                                   // 鎂光燈 → 顯影 → 噓聲 → 000，結束後回到原本的「完成」狀態
-    state='done';lostAt=0;refreshStages();updateLookBtns();drawThumb();
-    if(lastAi){setStatus('AI 迷你分身已生成！可以切換燈光，或按「髮型」等按鈕改看 3D 頭像','on');return}
-    setStatus((got>=STAGES.length?'虛擬人像已生成（'+got+' 個角度）':'虛擬人像已生成（只用了 '+got+' 個角度）')+'：'+describeLook(lastLook)+'。可以換髮型、眼鏡、帽子或切換燈光','on');
+    state='done';lostAt=0;refreshStages();
+    const ft=$('faceThumb').getContext('2d');ft.clearRect(0,0,96,96);ft.drawImage(front.cv,(fx0+fx1)/2-side/2,(fy0+fy1)/2-side/2,side,side,0,0,96,96);
+    setStatus(got>=STAGES.length?'臉部已生成（'+got+' 個角度）！轉頭時會跟著動；可以切換燈光，或按「重新生成」再挑戰一次':'臉部已生成（只用了 '+got+' 個角度）；可按「重新生成」補拍','on');
   });
 }
-let lastLook=null,lastAi=null,aiChoice=null;
-// AI 同意視窗：同一次瀏覽只問一次；後端網址還沒設定時直接略過
-const AI_ENABLED=false;   // AI 迷你分身先關掉（公開網站上不會用到 Gemini 點數）；要打開改成 true
-const AI_READY=AI_ENABLED&&!/YOUR-PROJECT/.test(MINI_AVATAR_ENDPOINT);
-function askAiConsent(){
-  if(!AI_READY)return Promise.resolve(false);
-  if(aiChoice!==null)return Promise.resolve(aiChoice);
-  return new Promise(res=>{const d=$('aiConsent');d.hidden=false;setStatus('要不要用 AI 生成迷你分身？','busy');
-    const done=v=>{d.hidden=true;aiChoice=v;res(v)};$('aiYes').onclick=()=>done(true);$('aiNo').onclick=()=>done(false);$('aiYes').focus({preventScroll:true})});
-}
-// 把 AI 生成的圖去背，做成「鼓起來」的立體人物（不是平面卡片）：會被燈光照出明暗、在牆上地上投影，而且永遠轉向觀眾
-function keyOutBackground(img){
-  const W=img.naturalWidth||img.width,H=img.naturalHeight||img.height,N=W*H;
-  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0);
-  const id=x.getImageData(0,0,W,H),d=id.data,A=new Float32Array(N);
-  const bs=[];for(let i=0;i<W;i+=3)bs.push(i,(H-1)*W+i);for(let j=0;j<H;j+=3)bs.push(j*W,j*W+W-1);
-  const med=q=>{const v=bs.map(k=>d[k*4+q]).sort((a,b)=>a-b);return v[v.length>>1]};
-  const bg=[med(0),med(1),med(2)],dist=(k,c)=>Math.hypot(d[k*4]-c[0],d[k*4+1]-c[1],d[k*4+2]-c[2]);
-  if(bg[1]>bg[0]+40&&bg[1]>bg[2]+40){                                  // 綠幕：依「有多綠」決定透明度，並去掉邊緣的綠色反光
-    for(let k=0;k<N;k++){const r=d[k*4],g=d[k*4+1],b=d[k*4+2],m=Math.max(r,b),gn=g-m;A[k]=1-Math.min(1,Math.max(0,(gn-15)/55));if(gn>0)d[k*4+1]=m+gn*.15}
-  }else{                                                                // 其他單色背景：從四邊往內「魔術棒」填色
-    A.fill(1);const seen=new Uint8Array(N),st=[];
-    for(const k of bs)if(dist(k,bg)<60&&!seen[k]){seen[k]=1;st.push(k,k)}
-    while(st.length){const from=st.pop(),k=st.pop();A[k]=0;const kx=k%W;
-      for(const n of[k-1,k+1,k-W,k+W]){if(n<0||n>=N||seen[n]||(n===k-1&&kx===0)||(n===k+1&&kx===W-1))continue;
-        const db=dist(n,bg),dn=Math.hypot(d[n*4]-d[k*4],d[n*4+1]-d[k*4+1],d[n*4+2]-d[k*4+2]);
-        if(db<38||(dn<7&&db<90)){seen[n]=1;st.push(n,k)}}}
-  }
-  {const B=new Float32Array(N);for(let it=0;it<2;it++){for(let j=0;j<H;j++)for(let i=0;i<W;i++){let s=0,n=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const ii=i+dx,jj=j+dy;if(ii<0||jj<0||ii>=W||jj>=H)continue;s+=A[jj*W+ii];n++}B[j*W+i]=s/n}A.set(B)}}   // 邊緣柔化
-  let x0=W,x1=0,y0=H,y1=0;
-  for(let k=0;k<N;k++){d[k*4+3]=255*A[k];if(A[k]>.5){const i=k%W,j=(k/W)|0;if(i<x0)x0=i;if(i>x1)x1=i;if(j<y0)y0=j;if(j>y1)y1=j}}
-  if(x1<=x0||y1<=y0)return null;
-  x.putImageData(id,0,0);
-  const m=8;x0=Math.max(0,x0-m);y0=Math.max(0,y0-m);x1=Math.min(W-1,x1+m);y1=Math.min(H-1,y1+m);
-  const cw=x1-x0+1,ch=y1-y0+1,out=document.createElement('canvas');out.width=cw;out.height=ch;out.getContext('2d').drawImage(c,x0,y0,cw,ch,0,0,cw,ch);
-  const cov=A.reduce((s,v)=>s+v,0)/N;if(cov>.92)return null;                  // 幾乎沒去掉任何背景：當作失敗
-  return{canvas:out,alpha:(i,j)=>A[(y0+j)*W+x0+i],cw,ch};
-}
-function buildFigure(url){
-  return new Promise(resolve=>{const img=new Image();img.onload=()=>{
-    let k=null;try{k=keyOutBackground(img)}catch(e){console.error(e)}
-    if(!k){resolve(false);return}
-    const tex=new THREE.CanvasTexture(k.canvas);tex.encoding=THREE.sRGBEncoding;tex.anisotropy=4;
-    if(head){float.remove(head);head.traverse(o=>{if(o.geometry)o.geometry.dispose()})}
-    head=new THREE.Group();float.add(head);
-    const Hl=1.8,Wl=Hl*k.cw/k.ch,cy=-.1,gw=110,gh=Math.round(gw*k.ch/k.cw);
-    // 遮罩 → 每格離邊緣多遠 → 中間鼓、邊緣薄的厚度
-    const M=new Float32Array(gw*gh);for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){const px=Math.min(k.cw-1,((i+.5)/gw*k.cw)|0),py=Math.min(k.ch-1,((j+.5)/gh*k.ch)|0);M[j*gw+i]=k.alpha(px,py)>.5?1e9:0}
-    const at=(i,j)=>i<0||j<0||i>=gw||j>=gh?0:M[j*gw+i];
-    for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){const q=j*gw+i;if(M[q])M[q]=Math.min(M[q],at(i-1,j)+1,at(i,j-1)+1,at(i-1,j-1)+1.4,at(i+1,j-1)+1.4)}
-    for(let j=gh-1;j>=0;j--)for(let i=gw-1;i>=0;i--){const q=j*gw+i;if(M[q])M[q]=Math.min(M[q],at(i+1,j)+1,at(i,j+1)+1,at(i+1,j+1)+1.4,at(i-1,j+1)+1.4)}
-    let mx=1;for(const v of M)if(v>mx)mx=v;
-    const depth=(i,j)=>{let s=0,n=0;for(const[a,b]of[[i-1,j-1],[i,j-1],[i-1,j],[i,j]]){if(a<0||b<0||a>=gw||b>=gh)continue;s+=Math.pow(M[b*gw+a]/mx,.55);n++}return n?s/n:0};
-    const D=Wl*.16,pos=[],uv=[],idx=[];
-    for(let j=0;j<=gh;j++)for(let i=0;i<=gw;i++){pos.push((i/gw-.5)*Wl,(.5-j/gh)*Hl+cy,depth(i,j)*D);uv.push(i/gw,1-j/gh)}
-    for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){const a=j*(gw+1)+i,b=a+1,c=a+gw+1,e=c+1;idx.push(a,c,b,b,c,e)}
-    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();
-    const mat=new THREE.MeshStandardMaterial({map:tex,alphaTest:.5,side:THREE.DoubleSide,roughness:.65,emissive:'#ffffff',emissiveMap:tex,emissiveIntensity:.22});
-    const fig=new THREE.Mesh(g,mat);fig.castShadow=true;fig.receiveShadow=true;
-    fig.customDepthMaterial=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:tex,alphaTest:.5});
-    head.add(fig);head.userData.billboard=true;head.userData.gloom=[Wl*.32,cy+Hl*.46,.25];
-    $('aiBtn').hidden=false;resolve(true);
-  };img.onerror=()=>resolve(false);img.src=url});
-}
-
-// （備用）去背失敗時，改成 3D 房間裡的「海報看板」（會被燈光照到、有影子），取代頭像
-const posterLoader=new THREE.TextureLoader();
-function buildPoster(url){
-  return new Promise(resolve=>{posterLoader.load(url,tex=>{
-    tex.encoding=THREE.sRGBEncoding;tex.anisotropy=4;
-    if(head){float.remove(head);head.traverse(o=>{if(o.geometry)o.geometry.dispose()})}
-    head=new THREE.Group();float.add(head);
-    const H=2.1,W=H*tex.image.width/tex.image.height;
-    const pic=new THREE.Mesh(new THREE.PlaneGeometry(W,H),new THREE.MeshStandardMaterial({map:tex,emissive:'#ffffff',emissiveMap:tex,emissiveIntensity:.35,roughness:.6}));
-    pic.castShadow=true;pic.receiveShadow=true;pic.position.set(0,-.2,.05);head.add(pic);
-    const frame=new THREE.Mesh(new THREE.BoxGeometry(W+.1,H+.1,.06),new THREE.MeshStandardMaterial({color:'#111',roughness:.4,metalness:.3}));
-    frame.position.set(0,-.2,0);frame.castShadow=true;head.add(frame);
-    $('aiBtn').hidden=false;resolve(true);
-  },undefined,()=>resolve(false))});
-}
-$('aiBtn').addEventListener('click',async()=>{if(lastAi&&state==='done'){if(!(await buildFigure(lastAi)))await buildPoster(lastAi);drawThumb();setStatus('AI 迷你分身','on')}});
-function describeLook(L){return HAIR_NAMES[L.style]+(L.bangs?'＋瀏海':'')+(L.glasses?'・戴眼鏡':'')+(L.hat?'・戴'+(L.hat==='cap'?'棒球帽':'毛帽'):'')}
-function drawThumb(){const ft=$('faceThumb').getContext('2d');ft.clearRect(0,0,96,96);
-  try{renderer.render(scene,cam);const can=renderer.domElement,s=Math.min(can.width,can.height)*.55;ft.drawImage(can,(can.width-s)/2,(can.height-s)/2-s*.05,s,s,0,0,96,96)}catch(e){}}
-function updateLookBtns(){const on=state==='done'&&!!lastLook;['styleBtn','bangsBtn','glassBtn','hatBtn'].forEach(id=>$(id).disabled=!on);$('aiBtn').disabled=!(state==='done'&&lastAi);$('aiBtn').hidden=!lastAi;
-  if(lastLook){$('styleBtn').textContent='髮型：'+HAIR_NAMES[lastLook.style];$('bangsBtn').textContent=lastLook.bangs?'瀏海：有':'瀏海：無';$('glassBtn').textContent=lastLook.glasses?'眼鏡：有':'眼鏡：無';$('hatBtn').textContent='帽子：'+(lastLook.hat==='cap'?'棒球帽':lastLook.hat==='beanie'?'毛帽':'無')}}
-function tweakLook(f){if(!lastLook||state!=='done')return;f(lastLook);buildStylized(lastLook);updateLookBtns();drawThumb();setStatus('虛擬人像：'+describeLook(lastLook),'on')}
-$('styleBtn').addEventListener('click',()=>tweakLook(L=>{L.style=HAIR_STYLES[(HAIR_STYLES.indexOf(L.style)+1)%HAIR_STYLES.length]}));
-$('bangsBtn').addEventListener('click',()=>tweakLook(L=>{L.bangs=!L.bangs}));
-$('glassBtn').addEventListener('click',()=>tweakLook(L=>{L.glasses=!L.glasses}));
-$('hatBtn').addEventListener('click',()=>tweakLook(L=>{L.hat=L.hat===false?'cap':L.hat==='cap'?'beanie':false}));
 
 /* ================= show：星光大道鎂光燈 → 完整露臉變噓聲 → 老虎機急停 000 ================= */
 /* ---- 音效：預設開啟。
@@ -1316,6 +920,7 @@ $('hatBtn').addEventListener('click',()=>tweakLook(L=>{L.hat=L.hat===false?'cap'
    （一群人的「woo／yeah／ah」人聲＋多層拍手＋口哨＋體育館殘響，噓聲是十幾個男女聲的「Boo～」）。
    瀏覽器若擋下自動播放，會在使用者第一次點畫面／按鍵時自動出聲；不支援時全部安靜略過，不會報錯。 ---- */
 const sfx=(()=>{
+  const SHUT_VOL=.45;   // 快門聲音量（1＝原本；越小越安靜）
   let shutBus=null,ctx=null,master=null,rev=null,noise=null,pink=null,muted=false,unlockedAt=0;
   const btn=$('sfxBtn'),buf={},SAMPLES={cheer:['audio/cheer.mp3','audio/cheer.wav'],boo:['audio/boo.mp3','audio/boo.wav'],cricket:['audio/cricket.mp3','audio/cricket.wav']};
   function label(){
@@ -1342,7 +947,7 @@ const sfx=(()=>{
       rev.buffer=ir;const rg=ctx.createGain();rg.gain.value=.55;rev.connect(rg).connect(master);
       ctx.onstatechange=()=>{if(ctx.state==='running')unlockedAt=performance.now();label()};
       for(const k in SAMPLES)(async()=>{for(const url of SAMPLES[k]){try{const r=await fetch(url);if(!r.ok)continue;buf[k]=await ctx.decodeAudioData(await r.arrayBuffer());return}catch(e){}}})();
-      shutBus=ctx.createGain();shutBus.gain.value=1;shutBus.connect(master);   // 快門聲專用音量（歡呼時壓小）
+      shutBus=ctx.createGain();shutBus.gain.value=SHUT_VOL;shutBus.connect(master);   // 快門聲專用音量（歡呼時壓小）
       ctx.resume().catch(()=>{});            // 預設開啟：直接嘗試出聲（從網站其他頁點進來時，多數瀏覽器會允許）
     }catch(e){ctx=null;console.warn('Web Audio 無法使用',e)}
   })();
@@ -1441,7 +1046,7 @@ const sfx=(()=>{
   }
   /* ---- 歡呼只播一次：用 audio/cheer.mp3（沒有檔案時改用合成的 3 秒歡呼）。播放期間快門聲壓小，播完恢復 ---- */
   let cheerSrc=null,cheerTimer=null;
-  function duck(on){if(shutBus)shutBus.gain.setTargetAtTime(on?.25:1,ctx.currentTime,on?.08:.3)}
+  function duck(on){if(shutBus)shutBus.gain.setTargetAtTime((on?.25:1)*SHUT_VOL,ctx.currentTime,on?.08:.3)}
   function cheerOnce(){
     if(!ok())return false;
     clearTimeout(cheerTimer);duck(true);
@@ -1494,6 +1099,7 @@ const sfx=(()=>{
     return dur;
   }
   function tick(){if(ok())tone(ctx.currentTime,.03,{type:'square',f0:1500,g:.06,wet:0})}
+  function scanOk(){if(!ok())return;const t=ctx.currentTime;tone(t,.2,{f0:988,g:.22,wet:.2});tone(t+.11,.45,{f0:1480,g:.2,wet:.28})}   // 每個角度拍好：清脆的「叮咚」
   function ding(){if(!ok())return;const t=ctx.currentTime;tone(t,.5,{f0:1319,g:.2});tone(t+.08,.6,{f0:1760,g:.16})}
   function thud(){                              // 急煞「碰」＋失落的「哇～哇～」
     if(!ok())return;const t=ctx.currentTime;
@@ -1508,7 +1114,7 @@ const sfx=(()=>{
   }
   ['pointerdown','pointerup','click','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,unlock,{passive:true}));
   label();
-  return{shutter,shutterBurst,setCrowd,stopCrowd,cheerOnce,stopCheer,tapeStop,cricket,boo,tick,ding,thud,button};
+  return{shutter,shutterBurst,setCrowd,stopCrowd,cheerOnce,stopCheer,tapeStop,cricket,boo,tick,ding,thud,button,scanOk};
 })();
 $('sfxBtn').addEventListener('click',()=>sfx.button());
 
@@ -1530,10 +1136,15 @@ const show=(()=>{
   const maskZ0=(x,y)=>.55*Math.pow(Math.max(0,1-(x/.66)**2),.6)*Math.sqrt(Math.max(0,1-(y/1.15)**2));   // 臉型弧度加深，兩側往後包
   function maskFeat(x,y){                               // 五官起伏
     const m=s=>G2(x,y,-s[0],s[1],s[2],s[3])+G2(x,y,s[0],s[1],s[2],s[3]);
-    return 1.6*(.16*G2(x,y,0,-.1,.055,.17)+.07*G2(x,y,0,-.3,.07,.06)+.035*m([.075,-.33,.035,.03])
-      +.05*m([.2,.2,.13,.05])-.08*m([.2,.06,.1,.065])+.035*m([.32,-.1,.1,.1])
+    // 鼻子：從額頭到鼻頭一條直線斜坡（側面看是直的，沒有波浪）
+    const yr=.2,yt=-.26,hT=.085;let t=Math.min(1,Math.max(0,(yr-y)/(yr-yt)));
+    let rt=Math.min(1,Math.max(0,(y-yr+.12)/.12));rt=1-rt*rt*(3-2*rt);
+    const ramp=y<yt?hT*Math.exp(-(((y-yt)/.03)**2)/2):hT*t*rt,wid=.028+.03*t;
+    const nose=ramp*Math.exp(-((x/wid)**2)/2)+.04*m([.055,-.29,.03,.028])-.02*m([.035,-.33,.015,.01]);
+    const cz=1-Math.exp(-((x/.09)**2)/2);                // 眉骨、眼窩在鼻樑中線淡出，鼻樑才不會凹一下
+    return 1.6*(nose+cz*(.05*m([.2,.2,.13,.05])-.08*m([.2,.06,.1,.065]))+.035*m([.32,-.1,.1,.1])
       +.04*G2(x,y,0,-.5,.11,.03)+.05*G2(x,y,0,-.6,.09,.035)-.025*G2(x,y,0,-.55,.13,.01)
-      +.05*G2(x,y,0,-.8,.11,.07)+.025*G2(x,y,0,.45,.28,.2));   // 五官起伏整體加強 1.6 倍
+      +.05*G2(x,y,0,-.8,.11,.07)+.025*G2(x,y,0,.45,.28,.2));
   }
   const EYE={x:.2,y:.06,rx:.095,ry:.038};
   const eyeIn=(x,y)=>(((Math.abs(x)-EYE.x)/EYE.rx)**2+((y-EYE.y)/EYE.ry)**2)<1;
@@ -1569,6 +1180,13 @@ const show=(()=>{
     }
     const gEdge=new Map();
     for(const id of REG_IDS){const T=tris[id];for(let t=0;t<T.length;t+=3)for(const[p,q]of[[T[t],T[t+1]],[T[t+1],T[t+2]],[T[t+2],T[t]]]){const key=p<q?p*1e7+q:q*1e7+p;gEdge.set(key,(gEdge.get(key)||0)+1)}}
+    // 修鋸齒：面具外緣與眼洞「所有」邊界點都貼到平滑的輪廓線上（原本只拉回輪廓外的點，格子的內角會留下鋸齒）
+    {const onB=new Uint8Array(vx.length);for(const[key,c]of gEdge)if(c===1){onB[Math.floor(key/1e7)]=1;onB[key%1e7]=1}
+     for(let k=0;k<vx.length;k++){if(!onB[k])continue;let x=vx[k],y=vy[k];
+       const ex=(Math.abs(x)-EYE.x)/EYE.rx,ey=(y-EYE.y)/EYE.ry,er=Math.hypot(ex,ey);
+       if(er<2.2){const sx=Math.sign(x)||1,l=er||1;x=sx*(EYE.x+ex/l*EYE.rx);y=EYE.y+ey/l*EYE.ry}   // 眼洞邊緣：貼到橢圓上
+       else{const oy=-.07;let lo=0,hi=2;for(let it=0;it<30;it++){const m=(lo+hi)/2,yy=oy+(y-oy)*m;if(Math.abs(x*m)<maskHW(yy))lo=m;else hi=m}x*=lo;y=oy+(y-oy)*lo}   // 外緣：沿放射方向貼到輪廓上
+       vx[k]=x;vy[k]=y}}
     for(const id of REG_IDS){
       const T=tris[id],map=new Map(),xs=[],ys=[];
       const idx=T.map(g=>{if(!map.has(g)){map.set(g,xs.length);xs.push(vx[g]);ys.push(vy[g])}return map.get(g)});
@@ -1666,7 +1284,7 @@ const show=(()=>{
     const n=strong?5+(Math.random()*5|0):2+(Math.random()*3|0);   // 一次好幾台一起閃
     let c;for(let i=0;i<n;i++){c=cams[Math.random()*cams.length|0];c.hot=1}
     flashLight.position.copy(c.g.position);flashLight.intensity=strong?3.4:2.4;
-    screenFlash(strong?.32:.12);sfx.shutterBurst(n+2,strong?.35:.22,strong);
+    screenFlash(strong?.32:.12);sfx.shutterBurst(Math.ceil(n/2),strong?.35:.22,strong);   // 快門聲數量減半
   }
 
   let mode='idle',token=0,boost=0,lastT=0,crowdT=0,hasScore=false,cheered=false,droop=0;
@@ -1676,7 +1294,7 @@ const show=(()=>{
     const scanning=state==='scan',climax=state==='show'&&mode==='climax';
     // 閃光頻率：越接近拍下越密集；揭曉前全開
     let rate=0;if(scanning&&facePresent)rate=.5+1.8*progress;if(climax)rate=3;if(reduce)rate*=.5;
-    if(rate>0&&Math.random()<rate*dt*2.2)sfx.shutterBurst(1+(Math.random()*3|0),.15,climax);   // 沒閃光的快門聲，讓現場更吵
+    if(rate>0&&Math.random()<rate*dt*.8)sfx.shutterBurst(1+(Math.random()*2|0),.15,climax);   // 沒閃光的快門聲，讓現場更吵
     if(rate>0){if(now>=nextFlash){popFlash(climax);nextFlash=now+Math.max(.34,-Math.log(1-Math.random())/rate)}}else nextFlash=Math.max(nextFlash,now+.3);
     flashLight.intensity*=Math.exp(-dt*10);
     for(const c of cams){c.hot*=Math.exp(-dt*8);c.plate.material.color.setScalar(.2+.8*c.hot)}
@@ -1684,9 +1302,7 @@ const show=(()=>{
     boost*=Math.exp(-dt*.8);
     if(scanning&&facePresent&&!cheered)cheered=sfx.cheerOnce();   // 歡呼只播一次：掃描中第一次看到臉時
     // 面具五塊零件：一開始全部拼在一起；掃到哪一塊，那塊邊緣亮起並往外突起、五官立體感長出來；拍下那刻「喀」地壓回原位
-    const maskOn=false;
-    stageMesh.visible=state==='scan'||state==='busy'||(state==='show'&&mode==='climax');
-    if(stageMesh.visible)stageMesh.rotation.y=Math.atan2(cam.position.x-stageMesh.position.x,cam.position.z-stageMesh.position.z);                                  // 不再顯示浮在空中的面具（掃描時房間保持空的，揭曉時才出現分身）
+    const maskOn=state!=='done'&&mode!=='silent'&&mode!=='boo'&&mode!=='verdict';
     maskG.visible=maskOn;
     const cur=scanning?STAGES[scanIdx]&&STAGES[scanIdx].id:null,k=1-Math.exp(-dt*7);
     REG_IDS.forEach((id,i)=>{
@@ -1699,7 +1315,7 @@ const show=(()=>{
       if(maskOn)applyRegion(r,1,r.liftT-r.burst*.03);
       r.lmat.opacity=Math.min(1,edge+r.burst);r.mat.emissiveIntensity=emi+r.burst*.4;
     });
-    const ringOn=false;
+    const ringOn=(scanning&&facePresent)||climax;
     ringM.opacity=ringOn?.55:0;
     if(ringOn){const y=Math.sin(now*(climax?4:1.8))*.88,r=Math.sqrt(Math.max(.05,1-y*y));ring.position.y=y;ring.scale.setScalar(r)}
     // 微幅震動
@@ -1709,10 +1325,9 @@ const show=(()=>{
     const sad=state==='show'&&(mode==='boo'||mode==='verdict');
     droop+=((sad?.38:0)-droop)*(1-Math.exp(-dt*(sad?2.5:4)));
     if(droop>.002){float.rotation.x+=droop;float.position.y-=droop*.25}
-    if(head&&head.userData.billboard){const a=Math.atan2(cam.position.x-float.position.x,cam.position.z-float.position.z);head.rotation.y=a-float.rotation.y}   // 立體人物永遠轉向觀眾
     gloomEl.classList.toggle('on',sad);
     if(sad){
-      gloomV.set(...((head&&head.userData.gloom)||[.62,.78,.35]));float.localToWorld(gloomV);gloomV.project(cam);
+      gloomV.set(.62,.78,.35);float.localToWorld(gloomV);gloomV.project(cam);
       if(gloomV.z<1){gloomEl.style.left=((gloomV.x+1)/2*host.clientWidth)+'px';gloomEl.style.top=((1-gloomV.y)/2*host.clientHeight)+'px'}
     }
   }
@@ -1755,22 +1370,50 @@ const show=(()=>{
       sfx.tapeStop();sfx.cricket();setStatus('……','');   // 臉展示約 1 秒：全場安靜，只剩蟋蟀聲
       await wait(1000);if(tk!==token)return;
       mode='boo';const booLen=sfx.boo(2.1)||2;setStatus('噓————','warn');
-      await wait(Math.max(2000,Math.min(4500,booLen*1000-150)));   // 等噓聲播完再揭曉分數if(tk!==token)return;
+      await wait(Math.max(2000,Math.min(4500,booLen*1000-150)));if(tk!==token)return;   // 等噓聲播完再揭曉分數
       booTxt.classList.remove('on');mode='verdict';
       const done=await rollScore(tk);if(!done||tk!==token)return;
       hasScore=true;$('scoreBtn').disabled=false;
+      askLater(3000,true);   // 觸發 1：打完分 3 秒沒反應 → 中間視窗換成後續互動
     }catch(e){console.error(e);faceM.color.set(0xffffff);if(head)head.visible=true}
     if(tk===token)onDone();
   }
   function reset(){
     token++;mode='idle';boost=0;cheered=false;sfx.stopCrowd();sfx.stopCheer();
     booTxt.classList.remove('on');verdict.hidden=true;reels.className='reels';
+    clearTimeout(askT);ask.hidden=true;verdict.classList.remove('out');resetAsk();
     hasScore=false;$('scoreBtn').disabled=true;
     for(const id of REG_IDS){regions[id].done=false;regions[id].burst=0;regions[id].liftT=0}
     silhouette();buildHead({});head.visible=false;   // 回到灰色面具
   }
-  $('vClose').addEventListener('click',()=>{verdict.hidden=true});
-  $('vAgain').addEventListener('click',()=>{verdict.hidden=true;restart()});
+  /* ---- 後續互動：這樣就要放棄設計了嗎？ ---- */
+  const ask=$('ask');let askT=0;
+  function showAsk(fromVerdict){
+    clearTimeout(askT);if(state!=='done')return;
+    if(fromVerdict&&!verdict.hidden){verdict.classList.add('out');setTimeout(()=>{verdict.hidden=true;verdict.classList.remove('out');ask.hidden=false;$('askGo').focus({preventScroll:true})},300)}
+    else{verdict.hidden=true;ask.hidden=false;$('askGo').focus({preventScroll:true})}
+  }
+  function askLater(ms,fromVerdict){clearTimeout(askT);askT=setTimeout(()=>showAsk(fromVerdict),ms)}
+  const askStep=id=>{['askQ','askA','askB','askC'].forEach(k=>$(k).hidden=k!==id);ask.style.animation='none';void ask.offsetWidth;ask.style.animation=''};
+  function resetAsk(){askStep('askQ');$('lightsOff').classList.remove('on')}
+  $('askGo').addEventListener('click',()=>{askStep('askA');$('askNext').focus({preventScroll:true})});    // 我不放棄 → 謝謝你沒有放手
+  $('askNext').addEventListener('click',()=>{askStep('askB');$('askEnd').focus({preventScroll:true})});   // 繼續 → 終生會員
+  $('askEnd').addEventListener('click',()=>{ask.hidden=true;resetAsk()});
+  // 「我不行了」（放棄）：燈熄了 → 深呼吸，登出 → 【惡夢解除】→ 關閉整個網頁
+  $('askQuit').addEventListener('click',()=>{
+    $('lightsOff').classList.add('on');try{sfx.stopCrowd();sfx.stopCheer()}catch(e){}   // 燈熄了，噓聲散了
+    askStep('askC');$('askLogout').focus({preventScroll:true});
+  });
+  $('askLogout').addEventListener('click',()=>{
+    ask.hidden=true;clearTimeout(askT);try{stopCam()}catch(e){}                       // 關掉鏡頭
+    const end=$('ending');end.hidden=false;requestAnimationFrame(()=>end.classList.add('on'));
+    setTimeout(()=>{
+      window.close();                                                                 // 關閉網頁
+      setTimeout(()=>{$('endNote').textContent='（瀏覽器不允許網頁自己關掉分頁，請直接關閉這個分頁）'},400);   // 沒關掉：留在結局畫面
+    },3500);
+  });
+  $('vClose').addEventListener('click',()=>{verdict.hidden=true;askLater(3000,false)});   // 觸發 2：看看我的臉 → 3 秒後跳出
+  $('vAgain').addEventListener('click',()=>{clearTimeout(askT);verdict.hidden=true;restart()});
   $('scoreBtn').addEventListener('click',()=>{if(hasScore)verdict.hidden=false});
   return{run,reset,onCapture};
 })();
@@ -1780,7 +1423,6 @@ const show=(()=>{
   try{await loadModels()}catch(e){setStatus('偵測模型載入失敗，請確認網路連線後重新整理','warn');$('empty').textContent='模型載入失敗';console.error(e);return}
   $('empty').textContent='正在開啟攝影機…';setStatus('模型已載入，正在開啟攝影機','busy');
   startCam();
-  setTimeout(loadFaceApi,1500);   // 背景預先載入（判斷髮型用）
 })();
 </script>
 </body>
