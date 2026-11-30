@@ -2,13 +2,31 @@
    Abandon — 去背結果頁互動與細小單色粒子撞擊消散（remover-effect.js）
    ========================================================= */
 (() => {
+  // ===== 速度與手感快速調整區（想更快/更慢改這裡） =====
+  const BOUNCE_BASE_VX = 9.5; // 圖片水平基礎速度（原本約 2.6）
+  const BOUNCE_BASE_VY = 7.8; // 圖片垂直基礎速度（原本約 2.0）
+  const BOUNCE_RANDOM_JITTER = 3.5; // 每次觸發的隨機速度浮動幅度
+  const COLLISION_KEYWORDS = ["惡魔低語", "耳機客服"]; // 圖片碰到時會直接消散的目標文字
+  // 撞牆「緩衝黏著」手感（速度全程連續變化，不會瞬間停住）
+  const WALL_APPROACH_PX = 110;  // 離牆多遠開始減速（越大越早開始緩衝）
+  const WALL_MIN_SPEED = 0.14;   // 貼牆時的最低速度比例（越小越「黏」）
+  const WALL_RELEASE_MS = 700;   // 離牆後加速回原速的時間（越大離開越黏）
+  const WALL_SQUASH = 0.12;      // 貼牆時的擠壓程度（0 = 不變形）
+  // =======================================================
+
   const fileInput = document.querySelector("[data-file-input]");
   const previewBtn = document.querySelector("[data-result-preview]");
   const previewImg = document.querySelector("[data-remover-img]");
   const backBtn = document.querySelector("[data-remover-back]");
+  const clickHint = document.querySelector("[data-click-hint]");
   const downloadSection = document.querySelector('[data-step="download"]');
   const particleCanvas = document.getElementById("removerParticleCanvas");
   if (!previewBtn || !previewImg || !downloadSection) return;
+
+  // 提示以 absolute 置中於圖片卡片上，卡片若為 static 定位則補上 relative
+  if (getComputedStyle(previewBtn).position === "static") {
+    previewBtn.style.position = "relative";
+  }
 
   const ctx = particleCanvas ? particleCanvas.getContext("2d") : null;
   const PARTICLE_LIFETIME_MS = 3000;
@@ -22,6 +40,7 @@
   let particleRafId = null;
   let vanishTimers = [];
   let restoreTimerId = null;
+  let collisionTargets = [];
   const particles = [];
 
   function resizeCanvas() {
@@ -103,8 +122,8 @@
       const dx = x - cx;
       const dy = y - cy;
       const dist = Math.hypot(dx, dy) || 1;
-      const speed = 0.75 + Math.random() * 1.5;
-      const radius = 0.75 + Math.random() * 1.2;
+      const speed = 10 + Math.random() * 2;
+      const radius = 0.75 + Math.random() * 1;
 
       pushTinyMonochromeParticle(
         x,
@@ -349,53 +368,160 @@
   });
   handleDownloadSectionVisible();
 
+  // 收集頁面中需要被撞擊消散的目標（「惡魔低語」、「耳機客服」與 [data-thanos-item]）
+  function collectCollisionTargets() {
+    const targetSet = new Set(document.querySelectorAll("[data-thanos-item]"));
+    const candidates = document.querySelectorAll("a, button, li, [role='button'], [data-nav-item], nav *, header *");
+
+    candidates.forEach((el) => {
+      if (el === previewBtn || previewBtn.contains(el) || el.contains(previewBtn)) return;
+      const text = (el.textContent || "").trim();
+      if (!text || text.length > 24) return;
+      if (COLLISION_KEYWORDS.some((kw) => text.includes(kw))) {
+        // 優先取按鈕或連結外層，避免只讓裡面的 span 消失而外框還在
+        const clickable = el.closest("a, button, li, [role='button']") || el;
+        if (!clickable.contains(previewBtn)) {
+          targetSet.add(clickable);
+        }
+      }
+    });
+
+    return Array.from(targetSet);
+  }
+
+  // 讓單一元件立刻消散並噴出粒子
+  function dissolveTargetElement(el) {
+    if (!el || el.classList.contains("thanos-gone")) return;
+    el.classList.remove("is-restored");
+    el.classList.add("thanos-gone");
+    el.style.pointerEvents = "none";
+    spawnParticlesFromElement(el, 64);
+  }
+
+  // 檢查飛行圖片是否與目標元件重疊碰撞
+  function checkImageCollisions(imgLeft, imgTop, imgRight, imgBottom) {
+    if (!collisionTargets.length) return;
+    for (let i = collisionTargets.length - 1; i >= 0; i--) {
+      const el = collisionTargets[i];
+      if (!el || el.classList.contains("thanos-gone")) {
+        collisionTargets.splice(i, 1);
+        continue;
+      }
+      const r = el.getBoundingClientRect();
+      if (r.width <= 0 || r.height <= 0) continue;
+
+      const isHit =
+        imgLeft < r.right &&
+        imgRight > r.left &&
+        imgTop < r.bottom &&
+        imgBottom > r.top;
+
+      if (isHit) {
+        dissolveTargetElement(el);
+        collisionTargets.splice(i, 1);
+      }
+    }
+  }
+
   // 精準銜接原本卡片位置與尺寸，並以較快的速度反彈亂飄
   function startBouncing() {
     const rect = previewBtn.getBoundingClientRect();
     const currentW = Math.round(rect.width) || previewBtn.offsetWidth || 240;
     const currentH = Math.round(rect.height) || previewBtn.offsetHeight || 180;
 
-    // 停掉 idle 呼吸動畫並鎖定當下精準寬高，避免切換 fixed 時跳動
+    // 停掉 idle 呼吸動畫與 CSS transition 干擾，避免位移變慢或卡頓
     previewBtn.style.animation = "none";
+    previewBtn.style.transition = "none";
     previewBtn.style.width = `${currentW}px`;
     previewBtn.style.height = `${currentH}px`;
     previewBtn.style.maxWidth = "none";
     previewBtn.style.maxHeight = "none";
     previewBtn.classList.add("is-bouncing");
 
+    collisionTargets = collectCollisionTargets();
+
     let x = Math.max(0, Math.min(window.innerWidth - currentW, rect.left));
     let y = Math.max(0, Math.min(window.innerHeight - currentH, rect.top));
-    let vx = (Math.random() > 0.5 ? 1 : -1) * 2.6;
-    let vy = (Math.random() > 0.5 ? 1 : -1) * 2.0;
+    let vx = (Math.random() > 0.5 ? 1 : -1) * (BOUNCE_BASE_VX + Math.random() * BOUNCE_RANDOM_JITTER);
+    let vy = (Math.random() > 0.5 ? 1 : -1) * (BOUNCE_BASE_VY + Math.random() * BOUNCE_RANDOM_JITTER);
 
     previewBtn.style.transform = `translate3d(${x}px, ${y}px, 0)`;
 
-    const tick = () => {
+    // 速度倍率全程連續：接近牆 → 逐漸減速到最低速 → 反彈後再平順加速
+    const hitAt = { x: -1e9, y: -1e9 };
+    const smooth = (t) => t * t * (3 - 2 * t);
+    const easeInOutSine = (t) => 0.5 - 0.5 * Math.cos(Math.PI * t);
+    const clamp01 = (t) => Math.max(0, Math.min(1, t));
+
+    // distToWall：朝目前行進方向，距離牆還有多遠
+    const axisFactor = (axis, now, distToWall) => {
+      const approach = WALL_MIN_SPEED + (1 - WALL_MIN_SPEED) * smooth(clamp01(distToWall / WALL_APPROACH_PX));
+      const rt = clamp01((now - hitAt[axis]) / WALL_RELEASE_MS);
+      const release = WALL_MIN_SPEED + (1 - WALL_MIN_SPEED) * easeInOutSine(rt);
+      return Math.min(approach, release);
+    };
+
+    let lastT = performance.now();
+
+    const tick = (now = performance.now()) => {
+      // 以時間為基準（60fps = 1），高更新率螢幕速度一致
+      const dt = Math.min((now - lastT) / 16.667, 3);
+      lastT = now;
+
       const w = previewBtn.offsetWidth || currentW;
       const h = previewBtn.offsetHeight || currentH;
       const limitX = Math.max(0, window.innerWidth - w);
       const limitY = Math.max(0, window.innerHeight - h);
 
-      x += vx;
-      y += vy;
+      const distX = vx > 0 ? limitX - x : x;
+      const distY = vy > 0 ? limitY - y : y;
+      const fx = axisFactor("x", now, distX);
+      const fy = axisFactor("y", now, distY);
+
+      x += vx * fx * dt;
+      y += vy * fy * dt;
 
       if (x <= 0) {
         x = 0;
-        vx = Math.abs(vx);
+        if (vx < 0) { vx = -vx; hitAt.x = now; }
       } else if (x >= limitX) {
         x = limitX;
-        vx = -Math.abs(vx);
+        if (vx > 0) { vx = -vx; hitAt.x = now; }
       }
 
       if (y <= 0) {
         y = 0;
-        vy = Math.abs(vy);
+        if (vy < 0) { vy = -vy; hitAt.y = now; }
       } else if (y >= limitY) {
         y = limitY;
-        vy = -Math.abs(vy);
+        if (vy > 0) { vy = -vy; hitAt.y = now; }
       }
 
-      previewBtn.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      // 擠壓量跟著「減速程度」連動：接近牆、貼牆、離牆全程連續，不會突然消失
+      let transform = `translate3d(${x}px, ${y}px, 0)`;
+      if (WALL_SQUASH > 0) {
+        const cushionX = (1 - fx) / (1 - WALL_MIN_SPEED);
+        const cushionY = (1 - fy) / (1 - WALL_MIN_SPEED);
+        const alongX = cushionX >= cushionY;
+        const c = alongX ? cushionX : cushionY;
+        if (c > 0.001) {
+          // 離牆加速中：壓在剛撞的那面牆；接近中：壓在前方那面牆
+          const relX = now - hitAt.x < WALL_RELEASE_MS;
+          const relY = now - hitAt.y < WALL_RELEASE_MS;
+          const rightWall = relX ? vx < 0 : vx > 0;
+          const bottomWall = relY ? vy < 0 : vy > 0;
+          const s = WALL_SQUASH * c;
+          const sx = alongX ? 1 - s : 1 + s * 0.4;
+          const sy = alongX ? 1 + s * 0.4 : 1 - s;
+          previewBtn.style.transformOrigin = alongX
+            ? (rightWall ? "100% 50%" : "0% 50%")
+            : (bottomWall ? "50% 100%" : "50% 0%");
+          transform += ` scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
+        }
+      }
+
+      previewBtn.style.transform = transform;
+      checkImageCollisions(x, y, x + w, y + h);
       bounceRafId = requestAnimationFrame(tick);
     };
 
@@ -413,9 +539,7 @@
 
     items.forEach((el, i) => {
       const tid = setTimeout(() => {
-        el.classList.remove("is-restored");
-        el.classList.add("thanos-gone");
-        spawnParticlesFromElement(el, 64);
+        dissolveTargetElement(el);
       }, Math.round(i * stepMs));
       vanishTimers.push(tid);
     });
@@ -424,6 +548,7 @@
       if (backBtn) {
         backBtn.classList.remove("thanos-gone");
         backBtn.classList.add("is-restored");
+        backBtn.style.pointerEvents = "";
       }
     }, 10000);
   }
@@ -432,6 +557,7 @@
     e.preventDefault();
     if (chaosStarted) return;
     chaosStarted = true;
+    if (clickHint) clickHint.classList.add("is-hidden");
 
     triggerBackgroundDissolve();
     document.body.classList.add("is-remover-chaotic");
