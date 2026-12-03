@@ -495,7 +495,11 @@
       return;
     }
 
-    if (tool && /(?:^|\/)tools\.html(?:$|[?#])/.test(link.href)) {
+    // 導覽列的連結（首頁／小工具…）走一般光圈轉場；
+    // 只有頁面內的「返回上頁」才用「虛線上傳框飛回卡片」的共享元素轉場，否則導覽列點下去會留下一個虛線框殘影。
+    var fromNav = !!link.closest(".site-header, [data-site-nav]");
+
+    if (tool && !fromNav && /(?:^|\/)tools\.html(?:$|[?#])/.test(link.href)) {
       if (supportsPageTransitions) {
         writeState(tool, "back", "tools");
         setUploadTargets();
@@ -512,7 +516,7 @@
         );
         return;
       }
-    } else if (tool && /(?:^|\/)index\.html(?:$|[?#])/.test(link.href)) {
+    } else if (tool && !fromNav && /(?:^|\/)index\.html(?:$|[?#])/.test(link.href)) {
       if (supportsPageTransitions) {
         writeState(tool, "back", "home");
         setUploadTargets();
