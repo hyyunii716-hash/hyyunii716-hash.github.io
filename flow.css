@@ -485,3 +485,16 @@ body.is-camera-off .call-self__image { opacity: 0; }
   text-align: center;
   margin-top: 12px;
 }
+/* 工具頁：縮短「購買方案／查看全部」按鈕與「更多功能」標題之間的距離。
+   兩者之間原本隔著 .page--tools 的段落間距（pages.css 的 gap），這裡用負 margin 把它拉回 --tools-gap-target 指定的距離。
+   想調整距離只要改 --tools-gap-target（越小越近）。加 !important 是為了蓋過 JS 可能寫進去的行內樣式。 */
+.page--tools {
+  --tools-gap: clamp(64px, 6.25vw, 108px);   /* 與 pages.css 的 .page--tools gap 相同 */
+  --tools-gap-target: -85px;                /* 按鈕到「更多功能」的距離：數字越小越近（可為負值） */
+}
+.page--tools .tools-control { margin-bottom: 0 !important; padding-bottom: 0 !important; }
+.page--tools > .tools-more {
+  min-height: 0 !important;
+  padding-top: 0 !important;
+  margin-top: calc(var(--tools-gap-target) - var(--tools-gap)) !important;
+}
