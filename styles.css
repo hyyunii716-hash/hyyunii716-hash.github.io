@@ -635,6 +635,7 @@ body.cover-intro-lock, body.intro-lock {
 .cover-title { z-index: 2; }
 #mark { position: fixed; left: 0; top: 0; z-index: 30; overflow: visible; pointer-events: none; will-change: transform,width,height; transform-origin: center center; }
 #mark .k { fill: none; stroke: #fff; stroke-linecap: butt; stroke-linejoin: round; }
+#mark .k.baseline { stroke-linecap: square; }
 #mark .dash { stroke-dasharray: 1 1; }
 .cover-nav { position: fixed; inset: 0 0 auto; z-index: 20; opacity: 0; transform: translateY(-105%); transition: transform .6s cubic-bezier(.2,.8,.2,1),opacity .4s; }
 .cover-nav.show { transform: none; opacity: 1; }
